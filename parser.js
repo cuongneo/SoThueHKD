@@ -134,24 +134,29 @@
       negative = true;
       s = s.slice(1, -1).trim();
     }
-    // Dấu trừ đứng đầu hoặc cuối
+    // Nhận diện chỉ báo Ghi nợ (DR / DEBIT) ở cuối chuỗi
+    if (/\b(?:DR|DEBIT)\s*$/i.test(s)) {
+      negative = true;
+      s = s.replace(/\b(?:DR|DEBIT)\s*$/i, '').trim();
+    } else if (/\b(?:CR|CREDIT)\s*$/i.test(s)) {
+      s = s.replace(/\b(?:CR|CREDIT)\s*$/i, '').trim();
+    }
+    // Dấu trừ đứng đầu hoặc cuối (chuẩn SAP/một số ngân hàng)
     if (/^[-−]/.test(s)) {
       negative = true;
       s = s.replace(/^[-−]+/, '').trim();
+    } else if (/[-−]$/.test(s)) {
+      negative = true;
+      s = s.replace(/[-−]+$/, '').trim();
     }
     if (/^\+/.test(s)) {
       s = s.replace(/^\+/, '').trim();
     }
 
-    // Xóa đơn vị tiền tệ & khoảng trắng
-    s = s.replace(/(vn[dđ]|đồng|đ|vnd)/gi, '').replace(/[\s\u00A0]/g, '');
+    // Xóa đơn vị tiền tệ & khoảng trắng — từ chối chuỗi văn bản chứa từ ngữ lạ (tránh nhầm "Don hang #12345")
+    s = s.replace(/(vn[dđ]|đồng|usd|₫|đ)/gi, '').replace(/[\s\u00A0]/g, '');
     if (!s || !/\d/.test(s)) return NaN;
-    // Giữ lại chữ số, dấu chấm, dấu phẩy
-    if (/[^0-9.,]/.test(s)) {
-      var m = s.match(/[0-9][0-9.,]*/);
-      if (!m) return NaN;
-      s = m[0];
-    }
+    if (/[^0-9.,]/.test(s)) return NaN;
 
     var lastDot = s.lastIndexOf('.');
     var lastComma = s.lastIndexOf(',');
@@ -191,6 +196,12 @@
     return negative ? -Math.abs(val) : val;
   }
 
+  function isValidCalendarDate(y, mo, d) {
+    if (y < 1990 || y > 2099 || mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+  }
+
   /**
    * Nhận diện ngày tháng VN (dd/mm/yyyy, dd-mm-yyyy, yyyy-mm-dd, dd/mm/yy)
    */
@@ -204,7 +215,7 @@
       var y1 = Number(mIso[1]);
       var mo1 = Number(mIso[2]);
       var d1 = Number(mIso[3]);
-      if (mo1 >= 1 && mo1 <= 12 && d1 >= 1 && d1 <= 31) {
+      if (isValidCalendarDate(y1, mo1, d1)) {
         var padM1 = String(mo1).padStart(2, '0');
         var padD1 = String(d1).padStart(2, '0');
         return {
@@ -222,7 +233,7 @@
       var mo2 = Number(mVn[2]);
       var y2 = Number(mVn[3]);
       if (y2 < 100) y2 += 2000;
-      if (mo2 >= 1 && mo2 <= 12 && d2 >= 1 && d2 <= 31) {
+      if (isValidCalendarDate(y2, mo2, d2)) {
         var padM2 = String(mo2).padStart(2, '0');
         var padD2 = String(d2).padStart(2, '0');
         return {
@@ -248,8 +259,10 @@
     if (/vietinbank|\bctg\b|cong thuong/.test(hay)) return 'VietinBank';
     if (/\bbidv\b|dau tu va phat trien/.test(hay)) return 'BIDV';
     if (/agribank/.test(hay)) return 'Agribank';
-    if (/vpbank/.test(hay)) return 'VPBank';
-    if (/tpbank/.test(hay)) return 'TPBank';
+    if (/vpbank|\bvpb\b/.test(hay)) return 'VPBank';
+    if (/tpbank|\btpb\b/.test(hay)) return 'TPBank';
+    if (/sacombank|\bstb\b/.test(hay)) return 'Sacombank';
+    if (/\bshb\b/.test(hay)) return 'SHB';
     if (/tiktok\s*shop|tiktok/.test(hay)) return 'TikTok Shop';
     if (/shopee|spx|seller center/.test(hay)) return 'Shopee';
     if (/lazada/.test(hay)) return 'Lazada';
@@ -317,6 +330,8 @@
     ref: /(ma\s*gd|ma\s*don|so\s*ct|so\s*chung\s*tu|reference|ref|trace|doc\s*no|ma\s*tham\s*chieu)/,
   };
 
+  var NON_AMOUNT_HEADER_EXCLUDE = /(so\s*du|balance|bang\s*chu|in\s*words|ty\s*gia|exchange\s*rate|phi\s*giao\s*dich|bank\s*fee|ma\s*gd|so\s*ct|so\s*chung\s*tu)/;
+
   function matchHeaderColumns(cells) {
     var map = { date: -1, credit: -1, debit: -1, amount: -1, desc: -1, ref: -1 };
     var score = 0;
@@ -324,14 +339,15 @@
     for (var i = 0; i < cells.length; i++) {
       var h = removeDiacritics(cells[i]).trim();
       if (!h) continue;
+      var isNonAmount = NON_AMOUNT_HEADER_EXCLUDE.test(h);
 
       if (map.date === -1 && HEADER_PATTERNS.date.test(h)) {
         map.date = i;
         score += 2;
-      } else if (map.credit === -1 && HEADER_PATTERNS.credit.test(h)) {
+      } else if (map.credit === -1 && !isNonAmount && HEADER_PATTERNS.credit.test(h)) {
         map.credit = i;
         score += 3;
-      } else if (map.debit === -1 && HEADER_PATTERNS.debit.test(h)) {
+      } else if (map.debit === -1 && !isNonAmount && HEADER_PATTERNS.debit.test(h)) {
         map.debit = i;
         score += 1;
       } else if (map.desc === -1 && HEADER_PATTERNS.desc.test(h)) {
@@ -342,12 +358,13 @@
         score += 1;
       }
     }
-    // Nếu chưa tìm thấy cột credit riêng thì tìm cột amount chung
+    // Nếu chưa tìm thấy cột credit riêng thì tìm cột amount chung (loại bỏ cột Số dư / Bằng chữ / Tỷ giá / Phí)
     if (map.credit === -1) {
       for (var j = 0; j < cells.length; j++) {
         if (j === map.date || j === map.debit || j === map.desc || j === map.ref) continue;
         var ha = removeDiacritics(cells[j]).trim();
-        if (ha && HEADER_PATTERNS.amount.test(ha)) {
+        if (!ha || NON_AMOUNT_HEADER_EXCLUDE.test(ha)) continue;
+        if (HEADER_PATTERNS.amount.test(ha)) {
           map.amount = j;
           score += 2;
           break;

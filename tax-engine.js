@@ -83,6 +83,22 @@
     return Math.round(toNum(v));
   }
 
+  /**
+   * Nhân tiền VND với tỷ lệ % rồi làm tròn half-up chính xác tuyệt đối (tránh sai số IEEE-754)
+   */
+  function mulPercentRoundVnd(baseVnd, ratePct) {
+    var baseInt = Math.round(toNum(baseVnd));
+    var r = Number(ratePct);
+    if (!isFinite(r) || r <= 0 || baseInt <= 0) return 0;
+    if (typeof BigInt === 'function') {
+      // Scale ratePct by 10,000 (supports up to 4 decimal places like 1.2550%) -> divide by 1,000,000
+      var scaledRate = BigInt(Math.round(r * 10000));
+      var prod = BigInt(baseInt) * scaledRate;
+      return Number((prod + BigInt(500000)) / BigInt(1000000));
+    }
+    return Math.round((baseInt * Math.round(r * 10000)) / 1000000);
+  }
+
   function formatVnd(amount) {
     var n = Math.round(Number(amount) || 0);
     var sign = n < 0 ? '-' : '';
@@ -135,10 +151,10 @@
       : DEFAULT_THRESHOLD;
     if (!isFinite(threshold)) threshold = DEFAULT_THRESHOLD;
 
-    var revStore = toNum(opts.revenueStore);
-    var revBank = toNum(opts.revenueBank);
-    var revCash = toNum(opts.revenueCash);
-    var revPlatform = toNum(opts.revenuePlatform);
+    var revStore = roundVnd(opts.revenueStore);
+    var revBank = roundVnd(opts.revenueBank);
+    var revCash = roundVnd(opts.revenueCash);
+    var revPlatform = roundVnd(opts.revenuePlatform);
     var totalRevenue = revStore + revBank + revCash + revPlatform;
 
     var isExempt = totalRevenue <= threshold;
@@ -161,13 +177,21 @@
       vatBase = vatBaseMode === 'excess' ? Math.max(0, totalRevenue - threshold) : totalRevenue;
       tncnBase = tncnBaseMode === 'full' ? totalRevenue : Math.max(0, totalRevenue - threshold);
 
-      grossVat = roundVnd((vatBase * vatRate) / 100);
-      grossTncn = roundVnd((tncnBase * tncnRate) / 100);
+      grossVat = mulPercentRoundVnd(vatBase, vatRate);
+      grossTncn = mulPercentRoundVnd(tncnBase, tncnRate);
 
       if (platformWithheld && revPlatform > 0 && totalRevenue > 0) {
-        var platformShare = Math.min(1, revPlatform / totalRevenue);
-        platformVatEstimated = roundVnd(grossVat * platformShare);
-        platformTncnEstimated = roundVnd(grossTncn * platformShare);
+        if (typeof BigInt === 'function') {
+          var bPlat = BigInt(revPlatform);
+          var bTot = BigInt(totalRevenue);
+          if (bPlat > bTot) bPlat = bTot;
+          platformVatEstimated = Number((BigInt(grossVat) * bPlat + bTot / BigInt(2)) / bTot);
+          platformTncnEstimated = Number((BigInt(grossTncn) * bPlat + bTot / BigInt(2)) / bTot);
+        } else {
+          var platformShare = Math.min(1, revPlatform / totalRevenue);
+          platformVatEstimated = roundVnd(grossVat * platformShare);
+          platformTncnEstimated = roundVnd(grossTncn * platformShare);
+        }
       }
     }
 
@@ -249,7 +273,7 @@
     var method1Tncn = annual.grossTncn; // theo % doanh thu
     var profit = Math.max(0, totalRevenue - validCost);
     var isNegativeOrZeroProfit = validCost >= totalRevenue;
-    var method2Tncn = annual.isExempt ? 0 : roundVnd((profit * incomeTaxRate) / 100);
+    var method2Tncn = annual.isExempt ? 0 : mulPercentRoundVnd(profit, incomeTaxRate);
 
     var diff = method1Tncn - method2Tncn; // > 0 => Cách 2 tiết kiệm hơn
     var recommended = 'exempt';
@@ -361,11 +385,15 @@
   }
 
   /**
-   * Chống CSV Formula Injection khi mở bằng Microsoft Excel
+   * Chống CSV Formula Injection khi mở bằng Microsoft Excel / LibreOffice Calc.
+   * Giữ nguyên số hữu hạn (vd: -5000000) để Excel vẫn tính SUM() chính xác.
    */
   function csvCell(value) {
+    if (typeof value === 'number' && isFinite(value)) {
+      return String(value);
+    }
     var s = value === null || value === undefined ? '' : String(value);
-    if (/^[=+\-@\t\r]/.test(s)) {
+    if (/^[\s\u00A0]*[=+\-@|\t\r]/.test(s)) {
       s = "'" + s;
     }
     if (/[",\r\n;]/.test(s)) {
@@ -437,8 +465,12 @@
           ].map(csvCell).join(','));
         }
       }
-      var sumIncluded = included.reduce(function (acc, r) { return acc + toNum(r.amount); }, 0);
-      lines.push(['', '', '', 'TỔNG CỘNG GIAO DỊCH TÍNH DOANH THU', '', Math.round(sumIncluded)].map(csvCell).join(','));
+      var sumIncluded = included.reduce(function (acc, r) { return acc + roundVnd(r.amount); }, 0);
+      if (formCode === 'S1a-HKD') {
+        lines.push(['', '', '', 'TỔNG CỘNG GIAO DỊCH TÍNH DOANH THU', '', Math.round(sumIncluded), ''].map(csvCell).join(','));
+      } else {
+        lines.push(['', '', '', 'TỔNG CỘNG GIAO DỊCH TÍNH DOANH THU', '', '', Math.round(sumIncluded), '', '', ''].map(csvCell).join(','));
+      }
     } else {
       lines.push(['Quý', 'Tiền CK / Ngân hàng (VNĐ)', 'Tiền mặt (VNĐ)', 'Sàn TMĐT (VNĐ)', 'Tổng thực thu (VNĐ)', 'Hóa đơn ĐT đã xuất (VNĐ)', 'Chênh lệch (VNĐ)', 'Đánh giá'].map(csvCell).join(','));
       for (var k = 0; k < quarters.length; k++) {

@@ -1,5 +1,5 @@
 /* TaxNeo v1.0.0 — Service Worker Offline Cache-First */
-const CACHE_NAME = 'taxneo-pwa-v1.0.0';
+const CACHE_NAME = 'taxneo-pwa-v1.0.0-r2';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -54,7 +54,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.status === 200) {
+          if (res && res.status === 200 && res.type === 'basic') {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
@@ -71,7 +71,7 @@ self.addEventListener('fetch', (event) => {
       if (cached) {
         fetch(req)
           .then((res) => {
-            if (res && res.status === 200) {
+            if (res && res.status === 200 && res.type === 'basic') {
               caches.open(CACHE_NAME).then((cache) => cache.put(req, res));
             }
           })
@@ -79,7 +79,7 @@ self.addEventListener('fetch', (event) => {
         return cached;
       }
       return fetch(req).then((res) => {
-        if (res && res.status === 200) {
+        if (res && res.status === 200 && res.type === 'basic') {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         }

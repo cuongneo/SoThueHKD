@@ -671,6 +671,8 @@
 
     tbody.innerHTML = slice
       .map(function (row) {
+        var qNum = Number(row.quarter);
+        var qLabel = qNum >= 1 && qNum <= 4 ? 'Q' + qNum : '—';
         var exclPill = row.excluded
           ? '<span class="pill warn">' + escapeHtml(row.excludeReason || 'Loại trừ tay') + '</span>'
           : row.isPlatform
@@ -680,7 +682,7 @@
           '<tr class="' + (row.excluded ? 'excluded-row' : '') + '">' +
           '<td><input type="checkbox" class="tx-toggle" data-id="' + escapeHtml(row.id) + '" ' + (row.excluded ? '' : 'checked') + ' aria-label="Tính vào doanh thu" style="width:19px;height:19px;accent-color:var(--primary);"></td>' +
           '<td style="white-space:nowrap;">' + escapeHtml(row.dateDisplay || '—') + '</td>' +
-          '<td>' + (row.quarter ? 'Q' + row.quarter : '—') + '</td>' +
+          '<td>' + escapeHtml(qLabel) + '</td>' +
           '<td><strong>' + escapeHtml(row.description) + '</strong>' + (row.ref ? '<div class="field-hint">' + escapeHtml(row.ref) + '</div>' : '') + '</td>' +
           '<td>' + exclPill + '</td>' +
           '<td class="num-col"><strong>' + Engine.formatVnd(row.amount) + '</strong></td>' +
@@ -841,7 +843,7 @@
       }
       bodyRows +=
         '<tr><td colspan="4" style="text-align:right;"><strong>TỔNG CỘNG DOANH THU</strong></td>' +
-        '<td style="text-align:right;"><strong>' + Engine.formatVnd(printSlice.reduce(function (s, x) { return s + x.amount; }, 0)) + '</strong></td></tr>';
+        '<td style="text-align:right;"><strong>' + Engine.formatVnd(printSlice.reduce(function (s, x) { return s + Math.round(Number(x.amount) || 0); }, 0)) + '</strong></td></tr>';
     } else {
       for (var q = 0; q < 4; q++) {
         var rec = Engine.reconcileQuarter({
@@ -922,6 +924,65 @@
     showToast('Đã xuất file sao lưu cục bộ (.json).');
   }
 
+  function sanitizeProfile(raw, idx) {
+    var base = createDefaultProfile(
+      raw && raw.id ? String(raw.id).slice(0, 64) : 'hkd_' + Date.now().toString(36) + '_' + idx,
+      raw && raw.name ? String(raw.name).slice(0, 140) : 'Hộ kinh doanh #' + (idx + 1)
+    );
+    if (!raw || typeof raw !== 'object') return base;
+    base.taxCode = raw.taxCode ? String(raw.taxCode).slice(0, 40) : '';
+    base.address = raw.address ? String(raw.address).slice(0, 240) : '';
+    base.year = raw.year === '2027' ? '2027' : '2026';
+    base.sectorId = Engine.getSector(raw.sectorId).id;
+    base.customVatRate = raw.customVatRate === null || raw.customVatRate === undefined || raw.customVatRate === '' ? null : Math.max(0, Math.min(100, Number(raw.customVatRate) || 0));
+    base.customTncnRate = raw.customTncnRate === null || raw.customTncnRate === undefined || raw.customTncnRate === '' ? null : Math.max(0, Math.min(100, Number(raw.customTncnRate) || 0));
+    base.threshold = isFinite(Number(raw.threshold)) && Number(raw.threshold) >= 0 ? Math.round(Number(raw.threshold)) : Engine.DEFAULT_THRESHOLD;
+    base.tncnBaseMode = raw.tncnBaseMode === 'full' ? 'full' : 'excess';
+    base.vatBaseMode = raw.vatBaseMode === 'excess' ? 'excess' : 'full';
+    base.platformWithheld = Boolean(raw.platformWithheld);
+    base.revenueStore = Math.max(0, Math.round(Number(raw.revenueStore) || 0));
+    base.revenueBank = Math.max(0, Math.round(Number(raw.revenueBank) || 0));
+    base.revenueCash = Math.max(0, Math.round(Number(raw.revenueCash) || 0));
+    base.revenuePlatform = Math.max(0, Math.round(Number(raw.revenuePlatform) || 0));
+    base.validCost = Math.max(0, Math.round(Number(raw.validCost) || 0));
+    base.incomeTaxRate = isFinite(Number(raw.incomeTaxRate)) ? Math.max(1, Math.min(50, Number(raw.incomeTaxRate))) : Engine.DEFAULT_INCOME_TAX_RATE;
+    base.txSource = raw.txSource ? String(raw.txSource).slice(0, 80) : 'Chưa nạp file';
+    if (Array.isArray(raw.quarters)) {
+      for (var q = 0; q < 4; q++) {
+        var qr = raw.quarters[q] || {};
+        base.quarters[q] = {
+          bankRevenue: Math.max(0, Math.round(Number(qr.bankRevenue) || 0)),
+          cashRevenue: Math.max(0, Math.round(Number(qr.cashRevenue) || 0)),
+          platformRevenue: Math.max(0, Math.round(Number(qr.platformRevenue) || 0)),
+          invoiceIssued: Math.max(0, Math.round(Number(qr.invoiceIssued) || 0)),
+        };
+      }
+    }
+    return base;
+  }
+
+  function sanitizeTransaction(raw, idx) {
+    if (!raw || typeof raw !== 'object') return null;
+    var amt = Math.round(Number(raw.amount) || 0);
+    if (!isFinite(amt) || amt <= 0) return null;
+    var qn = Math.floor(Number(raw.quarter) || 0);
+    if (qn < 1 || qn > 4) qn = 0;
+    return {
+      id: raw.id ? String(raw.id).slice(0, 64) : 'tx_imp_' + idx,
+      dateIso: raw.dateIso ? String(raw.dateIso).slice(0, 20) : '',
+      dateDisplay: raw.dateDisplay ? String(raw.dateDisplay).slice(0, 30) : '',
+      quarter: qn,
+      amount: amt,
+      description: raw.description ? String(raw.description).slice(0, 500) : '(Không có nội dung)',
+      ref: raw.ref ? String(raw.ref).slice(0, 80) : '',
+      source: raw.source ? String(raw.source).slice(0, 60) : 'Bản sao lưu',
+      isPlatform: Boolean(raw.isPlatform),
+      excluded: Boolean(raw.excluded),
+      excludeReason: raw.excludeReason ? String(raw.excludeReason).slice(0, 80) : '',
+      excludeCategory: raw.excludeCategory ? String(raw.excludeCategory).slice(0, 40) : null,
+    };
+  }
+
   function restoreJsonFile(file) {
     if (!isPro()) {
       openModal('proModal');
@@ -936,14 +997,17 @@
           showToast('File sao lưu không đúng định dạng TaxNeo.');
           return;
         }
-        state.profiles = data.profiles;
-        state.activeProfileId = data.activeProfileId || data.profiles[0].id;
+        var cleanedProfiles = data.profiles.slice(0, 50).map(sanitizeProfile);
+        state.profiles = cleanedProfiles;
+        var wantedId = data.activeProfileId ? String(data.activeProfileId) : '';
+        state.activeProfileId = cleanedProfiles.some(function (p) { return p.id === wantedId; }) ? wantedId : cleanedProfiles[0].id;
+        state.txTruncatedFrom = 0;
         saveStateMeta();
         renderProfileSelect();
         syncInputsFromProfile();
         if (data.activeTransactions && Array.isArray(data.activeTransactions.rows)) {
-          state.txSource = data.activeTransactions.source || 'Bản sao lưu';
-          state.transactions = data.activeTransactions.rows;
+          state.txSource = data.activeTransactions.source ? String(data.activeTransactions.source).slice(0, 80) : 'Bản sao lưu';
+          state.transactions = data.activeTransactions.rows.map(sanitizeTransaction).filter(Boolean);
           saveTransactions(state.activeProfileId, state.transactions, state.txSource);
           renderTransactionsTable();
         }
@@ -1088,6 +1152,7 @@
     // Profile switching
     $('profileSelect').addEventListener('change', function (e) {
       state.activeProfileId = e.target.value;
+      state.txTruncatedFrom = 0;
       saveStateMeta();
       syncInputsFromProfile();
       loadTransactions(state.activeProfileId).then(function (data) {
@@ -1286,6 +1351,11 @@
       state.transactions = [];
       state.txSource = 'Chưa nạp file';
       state.txTruncatedFrom = 0;
+      var p = getActiveProfile();
+      if (p) {
+        p.txSource = 'Chưa nạp file';
+        saveStateMeta();
+      }
       deleteTransactions(state.activeProfileId);
       renderTransactionsTable();
       showToast('Đã xóa sạch danh sách sao kê khỏi máy.');
@@ -1377,15 +1447,48 @@
     });
   }
 
+  function decodeCsvBuffer(arrayBuffer) {
+    var bytes = new Uint8Array(arrayBuffer);
+    if (bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+    if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
+      return new TextDecoder('utf-16le').decode(bytes);
+    }
+    if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
+      try {
+        return new TextDecoder('utf-16be').decode(bytes);
+      } catch (err) {
+        // fallback below
+      }
+    }
+    try {
+      return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    } catch (errUtf8) {
+      var legacyEncodings = ['windows-1258', 'windows-1252'];
+      for (var i = 0; i < legacyEncodings.length; i++) {
+        try {
+          return new TextDecoder(legacyEncodings[i]).decode(bytes);
+        } catch (errLegacy) {
+          // try next
+        }
+      }
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+  }
+
   function readStatementFile(file) {
     var reader = new FileReader();
     reader.onload = function () {
-      applyParsedStatement(Parser.parseStatement(String(reader.result || '')));
+      var text = reader.result instanceof ArrayBuffer
+        ? decodeCsvBuffer(reader.result)
+        : String(reader.result || '');
+      applyParsedStatement(Parser.parseStatement(text));
     };
     reader.onerror = function () {
       showToast('Không thể đọc file sao kê.');
     };
-    reader.readAsText(file, 'utf-8');
+    reader.readAsArrayBuffer(file);
   }
 
   /* ---------- Đăng ký Service Worker PWA ---------- */

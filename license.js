@@ -29,23 +29,39 @@
   }
 
   function b64urlToBytes(str) {
-    var normalized = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+    var raw = String(str || '');
+    if (!/^[A-Za-z0-9_-]+$/.test(raw)) {
+      throw new Error('Ký tự base64url không hợp lệ.');
+    }
+    var normalized = raw.replace(/-/g, '+').replace(/_/g, '/');
     var pad = normalized.length % 4;
     if (pad) {
       normalized += new Array(5 - pad).join('=');
     }
-    var binary = '';
+    var bytes;
     if (typeof atob === 'function') {
-      binary = atob(normalized);
+      var binary = atob(normalized);
+      bytes = new Uint8Array(binary.length);
+      for (var i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
     } else if (typeof Buffer !== 'undefined') {
       var buf = Buffer.from(normalized, 'base64');
-      return new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength);
+      bytes = new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength);
     } else {
       throw new Error('Trình duyệt không hỗ trợ giải mã base64.');
     }
-    var bytes = new Uint8Array(binary.length);
-    for (var i = 0; i < binary.length; i++) {
-      bytes[i] = binary.charCodeAt(i);
+    // Bắt buộc chuẩn canonical base64url (từ chối sửa bit đệm dư thừa ở cuối chữ ký)
+    var checkBin = '';
+    for (var j = 0; j < bytes.length; j++) {
+      checkBin += String.fromCharCode(bytes[j]);
+    }
+    var canonical = (typeof btoa === 'function'
+      ? btoa(checkBin)
+      : Buffer.from(checkBin, 'binary').toString('base64')
+    ).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    if (canonical !== raw) {
+      throw new Error('Mã mở khóa không đúng chuẩn canonical base64url.');
     }
     return bytes;
   }
@@ -102,6 +118,9 @@
     var trimmed = String(code || '').trim().replace(/\s+/g, '');
     if (!trimmed) {
       return { ok: false, error: 'Vui lòng dán mã mở khóa TXN1-...' };
+    }
+    if (trimmed.length > 2048) {
+      return { ok: false, error: 'Mã mở khóa vượt quá độ dài hợp lệ.' };
     }
     if (trimmed.indexOf(PREFIX) !== 0) {
       return { ok: false, error: 'Mã mở khóa phải bắt đầu bằng TXN1-' };
@@ -160,7 +179,10 @@
         }
         if (payload.exp && payload.exp !== 'LIFETIME') {
           var expDate = Date.parse(payload.exp);
-          if (!isNaN(expDate) && Date.now() > expDate) {
+          if (isNaN(expDate)) {
+            return { ok: false, error: 'Ngày hết hạn trên mã mở khóa không hợp lệ.' };
+          }
+          if (Date.now() > expDate) {
             return { ok: false, error: 'Mã mở khóa đã hết hạn sử dụng.' };
           }
         }
