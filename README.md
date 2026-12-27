@@ -16,6 +16,7 @@
 - **Bộ đọc sao kê thông minh:** Hỗ trợ CSV, TSV và dán bảng trực tiếp từ Excel của Vietcombank, Techcombank, MB Bank, ACB, VietinBank, BIDV, Shopee, TikTok Shop; tự gợi ý loại trừ chuyển khoản nội bộ, nạp vốn, hoàn tiền, vay/trả nợ.
 - **Đối chiếu lệch hóa đơn Q1–Q4:** Báo đèn Xanh / Vàng / Đỏ trực quan.
 - **Xuất sổ lưu trữ chuẩn Việt Nam:** File `.CSV` UTF-8 with BOM (mở thẳng Excel không lỗi font, chống CSV injection) và chế độ In PDF A4 có dòng ký tên.
+- **3 gói linh hoạt (100% Offline ECDSA P-256):** **Miễn phí (`0đ`)** cho hộ nhỏ · **Hộ KD / Shop Sàn Pro (`199.000đ` mua đứt, tối đa 3 cửa hàng)** · **Đại Lý / Kế Toán Dịch Vụ (`990.000đ` mua đứt, không giới hạn số Hộ KD khách hàng)**.
 
 ## Kho công khai Kiểu A
 

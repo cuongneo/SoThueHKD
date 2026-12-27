@@ -649,14 +649,25 @@
           </ul>
         </div>
         <div class="plan-box pro">
-          <strong>Bản Pro Trọn Đời</strong>
+          <strong>⭐ Hộ KD / Shop Sàn Pro</strong>
           <div class="plan-price">199.000 ₫</div>
           <ul>
-            <li>Đọc sao kê <strong>không giới hạn</strong> dòng</li>
-            <li>Quản lý <strong>nhiều cửa hàng / HKD</strong></li>
-            <li>Xuất CSV &amp; In PDF đầy đủ không giới hạn</li>
+            <li>Đọc sao kê &amp; sàn <strong>không giới hạn</strong> dòng</li>
+            <li>Quản lý tối đa <strong>3 cửa hàng</strong> của chủ hộ</li>
+            <li>Xuất CSV &amp; In PDF S1a/S2a không giới hạn</li>
             <li>Sao lưu &amp; khôi phục file <code>.json</code></li>
-            <li>Dùng offline trọn đời trên trình duyệt này</li>
+            <li>Mua đứt 1 lần · Dùng offline trọn đời</li>
+          </ul>
+        </div>
+        <div class="plan-box agency">
+          <strong>🏆 Đại Lý / Kế Toán Dịch Vụ</strong>
+          <div class="plan-price">990.000 ₫</div>
+          <ul>
+            <li>Quản lý <strong>không giới hạn số Hộ KD</strong> khách hàng</li>
+            <li>Tách hồ sơ <code>.json</code> riêng từng hộ 100% offline</li>
+            <li>Đọc sao kê 9 ngân hàng &amp; sàn không giới hạn</li>
+            <li>In sổ S1a/S2a-HKD ký nhận bàn giao nhanh</li>
+            <li>Mua đứt 1 lần · Rẻ hơn 90% thuê bao theo hộ</li>
           </ul>
         </div>
       </div>
@@ -674,8 +685,15 @@
             <strong>Bước 1 — Tạo nội dung đăng ký 1 chạm</strong>
           </div>
           <div class="field pro-step-field">
-            <label for="proOrderBizName">Tên Hộ kinh doanh / Cửa hàng (ghi trên mã bản quyền):</label>
-            <input id="proOrderBizName" type="text" class="input" maxlength="120" placeholder="Ví dụ: Quán Phở Bắc Gia Truyền">
+            <label for="proOrderTierSelect">Chọn gói bản quyền phù hợp:</label>
+            <select id="proOrderTierSelect" class="select">
+              <option value="PRO">⭐ Hộ KD / Shop Sàn Pro — 199.000 ₫ (Mua đứt · Tối đa 3 cửa hàng)</option>
+              <option value="AGENCY">🏆 Đại Lý / Kế Toán Dịch Vụ — 990.000 ₫ (Mua đứt · Không giới hạn số HKD)</option>
+            </select>
+          </div>
+          <div class="field pro-step-field">
+            <label for="proOrderBizName">Tên Hộ kinh doanh / Đơn vị kế toán (ghi trên mã bản quyền):</label>
+            <input id="proOrderBizName" type="text" class="input" maxlength="120" placeholder="Ví dụ: Quán Phở Bắc Gia Truyền hoặc Dịch vụ Kế toán Minh Anh">
           </div>
           <textarea id="proOrderMessage" class="textarea pro-order-msg" readonly aria-label="Nội dung đăng ký TaxNeo Pro"></textarea>
           <div class="pro-step-actions">

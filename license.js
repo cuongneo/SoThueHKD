@@ -174,8 +174,8 @@
         } catch (err) {
           return { ok: false, error: 'Dữ liệu bên trong mã mở khóa bị lỗi.' };
         }
-        if (!payload || payload.iss !== 'TaxNeo' || payload.plan !== 'PRO') {
-          return { ok: false, error: 'Mã mở khóa không thuộc gói TaxNeo Pro.' };
+        if (!payload || payload.iss !== 'TaxNeo' || (payload.plan !== 'PRO' && payload.plan !== 'AGENCY')) {
+          return { ok: false, error: 'Mã mở khóa không thuộc gói TaxNeo Pro hoặc Đại Lý.' };
         }
         if (payload.exp && payload.exp !== 'LIFETIME') {
           var expDate = Date.parse(payload.exp);

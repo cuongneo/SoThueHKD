@@ -1,5 +1,5 @@
 /* TaxNeo v1.0.0 — Service Worker Offline Cache-First */
-const CACHE_NAME = 'taxneo-pwa-v1.0.0-r3';
+const CACHE_NAME = 'taxneo-pwa-v1.0.0-r4';
 const CORE_ASSETS = [
   '/',
   '/index.html',

@@ -38,8 +38,9 @@
 - Xuất Sổ chi tiết doanh thu S1a-HKD / S2a-HKD (Thông tư 152/2025/TT-BTC) định dạng CSV UTF-8 BOM (mở thẳng Microsoft Excel không lỗi font) và chế độ In PDF A4 có dòng ký tên.
 
 ## Gói sử dụng (Freemium)
-- Miễn phí vĩnh viễn: Tính thuế 2026–2027, so sánh 2 cách tính 2027, đối chiếu Q1–Q4 nhập tay, dữ liệu mẫu, đọc sao kê tối đa 50 dòng/lần.
-- Bản Pro Trọn Đời (199.000đ mua đứt 1 lần, kích hoạt offline bằng chữ ký số ECDSA P-256): Không giới hạn dòng sao kê, quản lý nhiều cửa hàng/hộ kinh doanh, xuất đầy đủ CSV/PDF không giới hạn, sao lưu & khôi phục JSON cục bộ.
+- Miễn phí vĩnh viễn: Tính thuế 2026–2027, so sánh 2 cách tính 2027, đối chiếu Q1–Q4 nhập tay, dữ liệu mẫu, đọc sao kê tối đa 50 dòng/lần, quản lý 1 hộ kinh doanh.
+- Gói Hộ KD / Shop Sàn Pro Trọn Đời (199.000đ mua đứt 1 lần, kích hoạt offline bằng chữ ký số ECDSA P-256): Không giới hạn dòng sao kê & đối soát sàn TMĐT, quản lý tối đa 3 cửa hàng của chủ hộ, xuất đầy đủ CSV/PDF không giới hạn, sao lưu & khôi phục JSON cục bộ.
+- Gói Đại Lý / Kế Toán Dịch Vụ Trọn Đời (990.000đ mua đứt 1 lần, mã ECDSA P-256 plan AGENCY): Quản lý không giới hạn số lượng Hộ kinh doanh khách hàng, tách hồ sơ .json riêng từng hộ 100% offline không lộ sao kê lên cloud, xuất CSV & in sổ S1a/S2a-HKD ký nhận nhanh.
 
 ## Từ khóa tìm kiếm
 tính thuế hộ kinh doanh 2026 2027, ngưỡng miễn thuế hộ kinh doanh 1 tỷ, sổ doanh thu hộ kinh doanh excel, S1a-HKD, S2a-HKD, cách đối chiếu sao kê ngân hàng hộ kinh doanh, so sánh cách tính thuế TNCN 2027.

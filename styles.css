@@ -960,7 +960,7 @@ tbody tr.excluded-row {
 }
 
 .modal {
-  width: min(620px, 100%);
+  width: min(780px, 100%);
   max-height: 92vh;
   overflow-y: auto;
   background: var(--surface);
@@ -986,7 +986,7 @@ tbody tr.excluded-row {
 
 .plan-compare {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin: 14px 0;
 }
@@ -1001,6 +1001,11 @@ tbody tr.excluded-row {
 .plan-box.pro {
   border: 2px solid var(--gold-bright);
   background: var(--gold-soft);
+}
+
+.plan-box.agency {
+  border: 2px solid var(--primary);
+  background: var(--primary-soft);
 }
 
 .plan-price {

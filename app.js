@@ -15,6 +15,7 @@
   var IDB_NAME = 'taxneo_db_v1';
   var IDB_STORE = 'statements';
   var FREE_ROW_LIMIT = 50;
+  var PRO_PROFILE_LIMIT = 3;
   var PAGE_SIZE = 50;
 
   var state = {
@@ -60,7 +61,15 @@
   }
 
   function isPro() {
-    return Boolean(state.proInfo && state.proInfo.payload && state.proInfo.payload.plan === 'PRO');
+    return Boolean(
+      state.proInfo &&
+        state.proInfo.payload &&
+        (state.proInfo.payload.plan === 'PRO' || state.proInfo.payload.plan === 'AGENCY')
+    );
+  }
+
+  function isAgency() {
+    return Boolean(state.proInfo && state.proInfo.payload && state.proInfo.payload.plan === 'AGENCY');
   }
 
   function parseMoneyInput(val) {
@@ -262,20 +271,32 @@
     }
   }
 
-  function buildProOrderMessage(name) {
-    var cleanName = String(name || '').trim() || 'Hộ kinh doanh của tôi';
-    return 'Đăng ký TaxNeo Pro Trọn Đời (199.000đ) — Tên HKD: ' + cleanName;
+  function buildProOrderMessage(name, tier) {
+    var cleanName = String(name || '').trim() || (tier === 'AGENCY' ? 'Kế toán dịch vụ của tôi' : 'Hộ kinh doanh của tôi');
+    if (tier === 'AGENCY') {
+      return 'Đăng ký TaxNeo Đại Lý / Kế Toán Pro Trọn Đời (990.000đ — Không giới hạn HKD) — Đơn vị/Kế toán: ' + cleanName;
+    }
+    return 'Đăng ký TaxNeo Hộ KD Pro Trọn Đời (199.000đ) — Tên HKD: ' + cleanName;
+  }
+
+  function getSelectedOrderTier() {
+    var sel = $('proOrderTierSelect');
+    return sel && sel.value === 'AGENCY' ? 'AGENCY' : 'PRO';
   }
 
   function updateProOrderPreview() {
     var nameInput = $('proOrderBizName');
     var msgBox = $('proOrderMessage');
     if (msgBox) {
-      msgBox.value = buildProOrderMessage(nameInput ? nameInput.value : '');
+      msgBox.value = buildProOrderMessage(nameInput ? nameInput.value : '', getSelectedOrderTier());
     }
   }
 
-  function syncProOrderForm() {
+  function syncProOrderForm(presetTier) {
+    var tierSel = $('proOrderTierSelect');
+    if (tierSel && (presetTier === 'PRO' || presetTier === 'AGENCY')) {
+      tierSel.value = presetTier;
+    }
     var nameInput = $('proOrderBizName');
     var p = getActiveProfile();
     if (nameInput) {
@@ -293,7 +314,7 @@
     var msgBox = $('proOrderMessage');
     var copyFb = $('proOrderCopyFeedback');
     var nameInput = $('proOrderBizName');
-    var text = buildProOrderMessage(nameInput ? nameInput.value : (msgBox ? msgBox.value : ''));
+    var text = buildProOrderMessage(nameInput ? nameInput.value : (msgBox ? msgBox.value : ''), getSelectedOrderTier());
     if (msgBox) msgBox.value = text;
 
     function markCopied() {
@@ -332,8 +353,8 @@
     }
   }
 
-  function openModal(id) {
-    if (id === 'proModal') syncProOrderForm();
+  function openModal(id, presetTier) {
+    if (id === 'proModal') syncProOrderForm(presetTier);
     var m = $(id);
     if (m) m.classList.add('open');
   }
@@ -353,12 +374,13 @@
     if (isPro()) {
       if (btn) {
         btn.className = 'badge-pro-active';
-        btn.textContent = '👑 PRO Đã kích hoạt';
+        btn.textContent = isAgency() ? '🏆 ĐẠI LÝ PRO' : '👑 PRO Đã kích hoạt';
       }
       if (activeBox) activeBox.hidden = false;
       if (activeInfo) {
         var p = state.proInfo.payload;
-        activeInfo.textContent = 'Chủ sở hữu: ' + (p.name || 'Khách hàng Pro') + ' · Mã đơn: ' + (p.tid || '—') + ' · Thời hạn: ' + (p.exp === 'LIFETIME' ? 'Trọn đời' : p.exp);
+        var tierLabel = p.plan === 'AGENCY' ? 'Gói Đại Lý / Kế Toán (Không giới hạn HKD)' : 'Gói Hộ KD Pro (Tối đa 3 cửa hàng)';
+        activeInfo.textContent = tierLabel + ' · Chủ sở hữu: ' + (p.name || 'Khách hàng Pro') + ' · Mã đơn: ' + (p.tid || '—') + ' · Thời hạn: ' + (p.exp === 'LIFETIME' ? 'Trọn đời' : p.exp);
       }
       if (freeNotice) {
         freeNotice.className = 'pill ok';
@@ -1068,7 +1090,8 @@
           showToast('File sao lưu không đúng định dạng TaxNeo.');
           return;
         }
-        var cleanedProfiles = data.profiles.slice(0, 50).map(sanitizeProfile);
+        var maxProfiles = isAgency() ? 300 : PRO_PROFILE_LIMIT;
+        var cleanedProfiles = data.profiles.slice(0, maxProfiles).map(sanitizeProfile);
         state.profiles = cleanedProfiles;
         var wantedId = data.activeProfileId ? String(data.activeProfileId) : '';
         state.activeProfileId = cleanedProfiles.some(function (p) { return p.id === wantedId; }) ? wantedId : cleanedProfiles[0].id;
@@ -1259,8 +1282,14 @@
     $('btnAddNewProfile').addEventListener('click', function () {
       if (!isPro()) {
         closeModal('profileModal');
-        openModal('proModal');
-        showToast('Quản lý nhiều cửa hàng / HKD trên cùng 1 máy là tính năng bản Pro (199k).');
+        openModal('proModal', 'PRO');
+        showToast('Quản lý nhiều cửa hàng / HKD trên cùng 1 máy thuộc gói Pro (199k) hoặc Đại Lý (990k).');
+        return;
+      }
+      if (!isAgency() && state.profiles.length >= PRO_PROFILE_LIMIT) {
+        closeModal('profileModal');
+        openModal('proModal', 'AGENCY');
+        showToast('Gói Hộ KD Pro (199k) hỗ trợ tối đa 3 cửa hàng. Kế toán dịch vụ chọn gói Đại Lý (990k) để quản lý không giới hạn HKD!');
         return;
       }
       var np = createDefaultProfile(
@@ -1483,6 +1512,16 @@
     // Pro Modal
     $('btnOpenPro').addEventListener('click', function () { openModal('proModal'); });
     $('btnUpgradeFromLimit').addEventListener('click', function () { openModal('proModal'); });
+    if ($('proOrderTierSelect')) {
+      $('proOrderTierSelect').addEventListener('change', function () {
+        updateProOrderPreview();
+        var copyFb = $('proOrderCopyFeedback');
+        if (copyFb) {
+          copyFb.textContent = '';
+          copyFb.className = 'field-hint pro-copy-feedback';
+        }
+      });
+    }
     if ($('proOrderBizName')) {
       $('proOrderBizName').addEventListener('input', function () {
         updateProOrderPreview();
