@@ -1,0 +1,32 @@
+{
+  "name": "Sổ Thuế HKD — TaxNeo",
+  "short_name": "TaxNeo",
+  "description": "Ứng dụng offline 100% giúp hộ kinh doanh Việt Nam tính thuế 2026–2027, đọc sao kê ngân hàng & sàn TMĐT, đối chiếu hóa đơn điện tử và xuất Sổ S1a/S2a-HKD.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f7f6",
+  "theme_color": "#0f766e",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

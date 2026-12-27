@@ -1,0 +1,48 @@
+# Sổ Thuế HKD — TaxNeo v1.0.0
+
+> Ứng dụng web PWA 100% Local-First Offline giúp hộ kinh doanh và cá nhân kinh doanh Việt Nam tự tính thuế giai đoạn 2026–2027, đọc sao kê ngân hàng & sàn TMĐT ngay trên thiết bị, đối chiếu hóa đơn điện tử theo quý và xuất Sổ doanh thu S1a-HKD / S2a-HKD chuẩn UTF-8 cho Excel.
+
+## Thông tin chính thức
+- URL chính thức: https://sothue.cuongthethoi.com/
+- Chính sách bảo mật: https://sothue.cuongthethoi.com/privacy.html
+- Kho công khai (Kiểu A — chỉ mã nguồn web công khai): https://github.com/cuongneo/SoThueHKD
+- Cổng liên hệ & nâng cấp Pro chính chủ: https://bio.cuongthethoi.com
+- Phiên bản hiện tại: v1.0.0 (phát hành 27/12/2026)
+
+## Cam kết bảo mật cốt lõi
+- 100% xử lý cục bộ trong trình duyệt (`IndexedDB` & `localStorage`).
+- **0 byte** sao kê ngân hàng, doanh thu hay thông tin hóa đơn được gửi lên bất kỳ máy chủ nào.
+- Không quảng cáo, không theo dõi, không cần tạo tài khoản hay đăng nhập.
+- Cài đặt dùng offline như ứng dụng trên iPhone, Android, Windows và macOS (PWA).
+
+## Nghiệp vụ thuế Hộ kinh doanh Việt Nam 2026–2027
+- Bỏ thuế khoán, chuyển sang tự kê khai theo doanh thu thực tế cộng gộp mọi kênh (cửa hàng, chuyển khoản, tiền mặt, sàn TMĐT Shopee / TikTok Shop).
+- Bãi bỏ lệ phí môn bài từ 01/01/2026.
+- Ngưỡng miễn thuế GTGT & TNCN mặc định: 1.000.000.000 ₫/năm (1 tỷ đồng/năm), kèm dropdown mô phỏng linh hoạt các ngưỡng khác.
+- 5 nhóm ngành nghề tham khảo theo Thông tư 40/2021/TT-BTC:
+  1. Phân phối, cung cấp hàng hóa: GTGT 1% + TNCN 0,5% = 1,5%
+  2. Dịch vụ, xây dựng không bao thầu nguyên vật liệu: GTGT 5% + TNCN 2% = 7,0%
+  3. Sản xuất, vận tải, dịch vụ gắn với hàng hóa, ăn uống: GTGT 3% + TNCN 1,5% = 4,5%
+  4. Cho thuê tài sản: GTGT 5% + TNCN 5% = 10,0%
+  5. Hoạt động kinh doanh khác: GTGT 2% + TNCN 1% (có thể sửa tay tỷ lệ đặc thù)
+- So sánh 2 cách tính thuế TNCN 2027 (cho hộ > 1 tỷ đến 10 tỷ đồng/năm):
+  - Cách 1: Tính tỷ lệ % trực tiếp trên doanh thu.
+  - Cách 2: Tính trên thu nhập chịu thuế (Doanh thu − Chi phí hợp lệ có hóa đơn đầu vào) × thuế suất (mặc định 15%).
+  - Tự động tính điểm hòa vốn hóa đơn đầu vào cần gom.
+
+## Tính năng chính
+- Nút nạp dữ liệu mẫu 1 chạm (Quán Phở 1,45 tỷ & Shop Online 860 triệu).
+- Bộ đọc CSV / TSV / dán bảng Excel tự nhận diện Vietcombank, Techcombank, MB Bank, ACB, VietinBank, BIDV, Shopee, TikTok Shop.
+- Tự gợi ý loại trừ chuyển khoản nội bộ, nạp vốn, hoàn tiền/hủy đơn, vay/trả nợ, lãi ngân hàng.
+- Đối chiếu lệch hóa đơn điện tử theo Quý (Q1–Q4) với đèn Xanh / Vàng / Đỏ.
+- Xuất Sổ chi tiết doanh thu S1a-HKD / S2a-HKD (Thông tư 152/2025/TT-BTC) định dạng CSV UTF-8 BOM (mở thẳng Microsoft Excel không lỗi font) và chế độ In PDF A4 có dòng ký tên.
+
+## Gói sử dụng (Freemium)
+- Miễn phí vĩnh viễn: Tính thuế 2026–2027, so sánh 2 cách tính 2027, đối chiếu Q1–Q4 nhập tay, dữ liệu mẫu, đọc sao kê tối đa 50 dòng/lần.
+- Bản Pro Trọn Đời (199.000đ mua đứt 1 lần, kích hoạt offline bằng chữ ký số ECDSA P-256): Không giới hạn dòng sao kê, quản lý nhiều cửa hàng/hộ kinh doanh, xuất đầy đủ CSV/PDF không giới hạn, sao lưu & khôi phục JSON cục bộ.
+
+## Từ khóa tìm kiếm
+tính thuế hộ kinh doanh 2026 2027, ngưỡng miễn thuế hộ kinh doanh 1 tỷ, sổ doanh thu hộ kinh doanh excel, S1a-HKD, S2a-HKD, cách đối chiếu sao kê ngân hàng hộ kinh doanh, so sánh cách tính thuế TNCN 2027.
+
+## Lưu ý miễn trừ trách nhiệm
+Công cụ hỗ trợ ghi chép sổ doanh thu, đối chiếu sao kê cục bộ và ước tính thuế tham khảo theo quy định hiện hành 2026–2027; không thay thế phần mềm phát hành hóa đơn điện tử hay tư vấn thuế chính thức từ cơ quan Thuế.

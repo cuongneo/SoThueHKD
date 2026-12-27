@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Sổ Thuế HKD TaxNeo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b4f4a"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <circle cx="24" cy="22" r="46" fill="#ffffff" opacity="0.08"/>
+  <rect x="30" y="24" width="66" height="80" rx="8" fill="#f8fbfa"/>
+  <path d="M30 32a8 8 0 0 1 8-8h6v80h-6a8 8 0 0 1-8-8V32z" fill="#f59e0b"/>
+  <rect x="52" y="38" width="34" height="5" rx="2.5" fill="#99cbc4"/>
+  <rect x="52" y="50" width="34" height="5" rx="2.5" fill="#99cbc4"/>
+  <rect x="52" y="62" width="22" height="5" rx="2.5" fill="#99cbc4"/>
+  <rect x="52" y="83" width="9" height="12" rx="2" fill="#14b8a6"/>
+  <rect x="65" y="75" width="9" height="20" rx="2" fill="#0f766e"/>
+  <rect x="78" y="68" width="9" height="27" rx="2" fill="#f59e0b"/>
+  <circle cx="94" cy="94" r="16" fill="#f59e0b" stroke="#ffffff" stroke-width="3"/>
+  <path d="M87 94l5 5 9-10" fill="none" stroke="#0b4f4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

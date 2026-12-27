@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sổ Thuế HKD — TaxNeo | Tính Thuế Hộ Kinh Doanh 2026–2027 &amp; Đối Chiếu Sao Kê Offline</title>
+  <meta name="description" content="Công cụ tính thuế hộ kinh doanh 2026–2027 miễn phí, 100% offline trên trình duyệt. Kiểm tra ngưỡng miễn thuế 1 tỷ đồng, so sánh 2 cách tính thuế TNCN 2027, đọc sao kê ngân hàng &amp; sàn Shopee/TikTok Shop, đối chiếu hóa đơn điện tử và xuất Sổ doanh thu S1a/S2a-HKD Excel.">
+  <meta name="keywords" content="tính thuế hộ kinh doanh 2026 2027, ngưỡng miễn thuế hộ kinh doanh 1 tỷ, sổ doanh thu hộ kinh doanh excel, S1a-HKD, S2a-HKD, cách đối chiếu sao kê ngân hàng hộ kinh doanh, bỏ thuế khoán">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="canonical" href="https://sothue.cuongthethoi.com/">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Sổ Thuế HKD — TaxNeo | Tính Thuế 2026–2027 &amp; Đối Chiếu Sao Kê Offline">
+  <meta property="og:description" content="100% xử lý cục bộ trên máy bạn — không gửi 1 byte sao kê lên server. Tính thuế 5 nhóm ngành TT40, so sánh 2 cách tính 2027, xuất sổ S1a/S2a-HKD chuẩn Excel.">
+  <meta property="og:url" content="https://sothue.cuongthethoi.com/">
+  <meta property="og:image" content="https://sothue.cuongthethoi.com/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sổ Thuế HKD — TaxNeo v1.0.0">
+  <meta name="twitter:description" content="Tính thuế hộ kinh doanh 2026–2027, đối chiếu sao kê ngân hàng &amp; sàn TMĐT 100% Offline trên trình duyệt.">
+  <meta name="twitter:image" content="https://sothue.cuongthethoi.com/og-banner.png">
+
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- JSON-LD @graph tĩnh cho SEO Google & GEO bot AI -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://sothue.cuongthethoi.com/#org",
+        "name": "TaxNeo — Hệ sinh thái Cường ThếThôi",
+        "url": "https://sothue.cuongthethoi.com/",
+        "sameAs": [
+          "https://bio.cuongthethoi.com",
+          "https://github.com/cuongneo/SoThueHKD"
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://sothue.cuongthethoi.com/#webapp",
+        "name": "Sổ Thuế HKD — TaxNeo",
+        "url": "https://sothue.cuongthethoi.com/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web, iOS, Android, Windows, macOS",
+        "inLanguage": "vi-VN",
+        "isAccessibleForFree": true,
+        "publisher": { "@id": "https://sothue.cuongthethoi.com/#org" },
+        "description": "Ứng dụng PWA 100% offline giúp hộ kinh doanh Việt Nam tính thuế 2026–2027, đọc sao kê ngân hàng & sàn TMĐT cục bộ, đối chiếu hóa đơn điện tử theo quý và xuất Sổ doanh thu S1a-HKD / S2a-HKD.",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "VND",
+          "lowPrice": "0",
+          "highPrice": "199000",
+          "offerCount": "2"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://sothue.cuongthethoi.com/#software",
+        "name": "TaxNeo — Sổ Thuế Hộ Kinh Doanh",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows, macOS, Android, iOS",
+        "inLanguage": "vi-VN",
+        "screenshot": "https://sothue.cuongthethoi.com/og-banner.png",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Bản Miễn Phí",
+            "price": "0",
+            "priceCurrency": "VND"
+          },
+          {
+            "@type": "Offer",
+            "name": "Bản Pro Trọn Đời",
+            "price": "199000",
+            "priceCurrency": "VND"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://sothue.cuongthethoi.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Ngưỡng miễn thuế hộ kinh doanh 2026–2027 là bao nhiêu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Theo cấu hình mặc định 2026–2027 trên Sổ Thuế HKD (TaxNeo), hộ kinh doanh có tổng doanh thu năm từ 1.000.000.000 đồng (1 tỷ đồng) trở xuống thuộc diện miễn thuế GTGT và TNCN (0 đồng). Tuy nhiên, chủ hộ vẫn cần ghi chép sổ doanh thu (mẫu S1a-HKD) và thực hiện thông báo doanh thu thực tế định kỳ với cơ quan Thuế. Ứng dụng cũng có menu cho phép mô phỏng các ngưỡng khác khi cần."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Tải file sao kê ngân hàng lên Sổ Thuế HKD có an toàn không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hoàn toàn an toàn vì Sổ Thuế HKD (TaxNeo) hoạt động 100% Local-First Offline ngay trong trình duyệt. Toàn bộ file CSV/TSV sao kê ngân hàng, doanh thu và hóa đơn chỉ được đọc và lưu trên thiết bị của bạn (IndexedDB / localStorage), không gửi 1 byte nào lên bất kỳ máy chủ nào."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hộ kinh doanh vượt 1 tỷ đồng/năm phải tính thuế theo 5 nhóm ngành nào?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tham khảo Thông tư 40/2021/TT-BTC và quy định hiện hành: (1) Phân phối, cung cấp hàng hóa: GTGT 1% + TNCN 0,5% = 1,5%; (2) Dịch vụ không bao thầu NVL: GTGT 5% + TNCN 2% = 7%; (3) Sản xuất, vận tải, dịch vụ gắn hàng hóa, ăn uống: GTGT 3% + TNCN 1,5% = 4,5%; (4) Cho thuê tài sản: GTGT 5% + TNCN 5% = 10%; (5) Hoạt động khác: GTGT 2% + TNCN 1% (có thể tự chỉnh theo ngành đặc thù)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "So sánh 2 cách tính thuế TNCN 2027 áp dụng cho ai?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chủ hộ có doanh thu từ trên 1 tỷ đến 10 tỷ đồng/năm nên so sánh giữa Cách 1 (tính tỷ lệ % trực tiếp trên doanh thu, đơn giản) và Cách 2 (tính trên lợi nhuận = Doanh thu trừ Chi phí hợp lệ có hóa đơn đầu vào, nhân thuế suất tham khảo 15%). TaxNeo tự tính số tiền chênh lệch và điểm hòa vốn hóa đơn đầu vào cần gom."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "File Sổ doanh thu Excel xuất ra có bị lỗi font tiếng Việt không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Không. TaxNeo xuất file .CSV chuẩn UTF-8 with BOM kèm chế độ chống lỗi công thức Excel, mở thẳng bằng Microsoft Excel tiếng Việt sắc nét không lỗi dấu theo bố cục S1a-HKD hoặc S2a-HKD (Thông tư 152/2025/TT-BTC)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="Logo Sổ Thuế HKD TaxNeo" width="40" height="40">
+        <div>
+          <span class="brand-name">Sổ Thuế HKD</span>
+          <span class="brand-sub">TaxNeo v1.0.0 · 100% Offline</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <div class="profile-switcher">
+          <label for="profileSelect" class="sr-only">Chọn hộ kinh doanh</label>
+          <select id="profileSelect" class="profile-select" aria-label="Chọn hộ kinh doanh"></select>
+          <button type="button" id="btnManageProfile" class="btn btn-outline btn-sm" title="Thêm hoặc sửa thông tin hộ kinh doanh">+ Hộ KD</button>
+        </div>
+
+        <button type="button" id="btnOpenPro" class="btn btn-gold btn-sm">⭐ Pro 199k</button>
+        <button type="button" id="btnThemeToggle" class="btn btn-outline btn-icon" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="trust-strip">
+    <div class="container trust-inner">
+      <span>🔒 <strong>100% Offline trên máy bạn:</strong> File sao kê ngân hàng &amp; sàn TMĐT <strong>không gửi 1 byte nào lên server</strong>.</span>
+      <span id="pwaStatus">Lưu trữ an toàn trên trình duyệt · Sổ S1a/S2a-HKD</span>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <section class="hero-bar">
+      <div>
+        <span class="eyebrow">Cập nhật 2026–2027 · Bỏ thuế khoán</span>
+        <h1>Tính Thuế Hộ Kinh Doanh &amp; Đối Chiếu Sao Kê Tại Nhà</h1>
+        <p class="hero-desc">Nhập doanh thu mọi kênh hoặc thả file sao kê ngân hàng/Shopee/TikTok Shop — tự biết ngay có vượt ngưỡng 1 tỷ đồng không, lệch hóa đơn bao nhiêu, và nên chọn cách tính thuế nào lợi hơn năm 2027.</p>
+      </div>
+      <div class="demo-group">
+        <button type="button" id="btnDemoPho" class="btn btn-primary btn-sm">⚡ Nạp mẫu Quán Phở (1,45 tỷ)</button>
+        <button type="button" id="btnDemoShop" class="btn btn-outline btn-sm">⚡ Nạp mẫu Shop Online (860 tr)</button>
+      </div>
+    </section>
+
+    <!-- 3 KPI luôn hiển thị -->
+    <section class="kpi-grid" aria-label="Tổng quan nhanh">
+      <div class="kpi-card">
+        <div class="kpi-label">Tổng doanh thu năm ước tính</div>
+        <div class="kpi-value tabular" id="kpiTotalRevenue">0 ₫</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="kpiThresholdBar"></div>
+        </div>
+        <div class="kpi-meta" id="kpiThresholdMeta">0% so với ngưỡng miễn thuế 1 tỷ/năm</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Thuế GTGT + TNCN dự kiến còn nộp</div>
+        <div class="kpi-value tabular" id="kpiTotalTax">0 ₫</div>
+        <div class="kpi-meta" id="kpiTaxMeta">Thuộc ngưỡng miễn thuế (0 ₫) · Mẫu sổ S1a-HKD</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Đối chiếu Hóa đơn điện tử (Q1–Q4)</div>
+        <div class="kpi-value tabular" id="kpiDiffValue">0 ₫</div>
+        <div class="kpi-meta" id="kpiDiffMeta">Chưa có số liệu đối chiếu hóa đơn theo quý</div>
+      </div>
+    </section>
+
+    <!-- 5 Tab điều hướng -->
+    <nav class="tab-nav" role="tablist" aria-label="Các chức năng chính">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="calc">1. Tính Thuế 2026–2027</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="compare">2. So Sánh 2 Cách 2027</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="statement">3. Đọc Sao Kê Ngân Hàng</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="reconcile">4. Đối Chiếu Quý &amp; Xuất Sổ</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="faq">5. Hỏi Đáp &amp; Hướng Dẫn</button>
+    </nav>
+
+    <!-- TAB 1: TÍNH THUẾ 2026–2027 -->
+    <section id="tab-calc" class="tab-panel active" role="tabpanel">
+      <div class="two-col">
+        <div class="card">
+          <h2>Nhập doanh thu cộng gộp cả năm</h2>
+          <p class="card-sub">Khi bỏ thuế khoán, cần cộng đủ tiền bán hàng ở mọi kênh (tại quán, chuyển khoản, tiền mặt và sàn TMĐT).</p>
+
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="sectorSelect">Nhóm ngành nghề (5 nhóm chuẩn Thông tư 40)</label>
+              <select id="sectorSelect" class="select"></select>
+              <span class="field-hint" id="sectorHint"></span>
+            </div>
+
+            <div class="field">
+              <label for="inputVatRate">Tỷ lệ thuế GTGT (%)</label>
+              <input id="inputVatRate" type="number" step="0.1" min="0" max="100" class="input tabular">
+              <span class="field-hint">Tự điền theo nhóm ngành; có thể sửa tay nếu đặc thù.</span>
+            </div>
+
+            <div class="field">
+              <label for="inputTncnRate">Tỷ lệ thuế TNCN (%)</label>
+              <input id="inputTncnRate" type="number" step="0.1" min="0" max="100" class="input tabular">
+              <span class="field-hint">Áp dụng khi tính theo tỷ lệ % doanh thu.</span>
+            </div>
+
+            <div class="field">
+              <label for="thresholdSelect">Ngưỡng miễn thuế mô phỏng / năm</label>
+              <select id="thresholdSelect" class="select">
+                <option value="1000000000">1.000.000.000 ₫ (Mặc định 2026–2027)</option>
+                <option value="500000000">500.000.000 ₫ (Kịch bản mô phỏng)</option>
+                <option value="200000000">200.000.000 ₫ (Kịch bản cũ tham khảo)</option>
+                <option value="1500000000">1.500.000.000 ₫ (Kịch bản mở rộng)</option>
+                <option value="2000000000">2.000.000.000 ₫ (Kịch bản mở rộng)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="tncnBaseMode">Cách tính TNCN khi vượt ngưỡng</label>
+              <select id="tncnBaseMode" class="select">
+                <option value="excess">Chỉ tính trên phần vượt ngưỡng</option>
+                <option value="full">Tính trên toàn bộ doanh thu (dự phòng)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="revStore">Tại cửa hàng / Bán lẻ khác (₫)</label>
+              <input id="revStore" type="text" inputmode="numeric" class="input tabular money-input" placeholder="0">
+            </div>
+
+            <div class="field">
+              <label for="revBank">Chuyển khoản ngân hàng (₫)</label>
+              <input id="revBank" type="text" inputmode="numeric" class="input tabular money-input" placeholder="0">
+            </div>
+
+            <div class="field">
+              <label for="revCash">Tiền mặt ghi sổ riêng (₫)</label>
+              <input id="revCash" type="text" inputmode="numeric" class="input tabular money-input" placeholder="0">
+            </div>
+
+            <div class="field">
+              <label for="revPlatform">Sàn TMĐT: Shopee / TikTok Shop (₫)</label>
+              <input id="revPlatform" type="text" inputmode="numeric" class="input tabular money-input" placeholder="0">
+            </div>
+
+            <div class="field field-full">
+              <label class="check-row" for="chkPlatformWithheld">
+                <input id="chkPlatformWithheld" type="checkbox">
+                <span>Sàn TMĐT đã khấu trừ thuế GTGT &amp; TNCN tại nguồn (tách riêng phần thuế sàn đã nộp giúp tránh tính trùng 2 lần)</span>
+              </label>
+            </div>
+
+            <div class="field field-full">
+              <label for="vatBaseMode">Cơ sở tính thuế GTGT (khi vượt ngưỡng)</label>
+              <select id="vatBaseMode" class="select">
+                <option value="full">Tính trên toàn bộ doanh thu năm (mặc định)</option>
+                <option value="excess">Mô phỏng chỉ tính trên phần vượt ngưỡng</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Kết quả ước tính thuế năm</h2>
+          <p class="card-sub">Tự động cập nhật tức thì khi bạn gõ số tiền.</p>
+
+          <div id="taxStatusBox" class="status-box ok">
+            <div class="status-title" id="taxStatusTitle">Thuộc ngưỡng miễn thuế GTGT &amp; TNCN (0 ₫)</div>
+            <div id="taxStatusAdvice">Vẫn cần lưu Sổ doanh thu &amp; thực hiện thông báo doanh thu thực tế định kỳ với Cơ quan Thuế.</div>
+          </div>
+
+          <div class="summary-list">
+            <div class="summary-row"><span>Tổng doanh thu năm</span><strong class="tabular" id="resTotalRev">0 ₫</strong></div>
+            <div class="summary-row"><span>Phần vượt ngưỡng</span><strong class="tabular" id="resExcessRev">0 ₫</strong></div>
+            <div class="summary-row"><span>Mẫu sổ kế toán gợi ý (TT 152/2025)</span><strong id="resLedgerForm">S1a-HKD</strong></div>
+            <div class="summary-row"><span>Lệ phí môn bài (bãi bỏ từ 2026)</span><strong class="tabular">0 ₫</strong></div>
+            <div class="summary-row"><span>Thuế GTGT tạm tính</span><strong class="tabular" id="resGrossVat">0 ₫</strong></div>
+            <div class="summary-row"><span>Thuế TNCN tạm tính</span><strong class="tabular" id="resGrossTncn">0 ₫</strong></div>
+            <div class="summary-row" id="rowPlatformWithheld" hidden><span>Ước tính sàn TMĐT đã khấu trừ</span><strong class="tabular" id="resWithheld">0 ₫</strong></div>
+            <div class="summary-row total"><span>Tổng thuế dự kiến còn phải nộp</span><span class="tabular" id="resPayable">0 ₫</span></div>
+            <div class="summary-row"><span>Tỷ lệ thuế thực tế / doanh thu</span><strong class="tabular" id="resEffectiveRate">0%</strong></div>
+          </div>
+
+          <div class="toolbar" style="margin-top: 16px;">
+            <button type="button" class="btn btn-primary btn-sm" data-goto="compare">→ So sánh 2 cách tính 2027</button>
+            <button type="button" class="btn btn-outline btn-sm" data-goto="reconcile">→ Đối chiếu hóa đơn Quý</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SO SÁNH 2 CÁCH TÍNH THUẾ TNCN 2027 -->
+    <section id="tab-compare" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2>So Sánh 2 Cách Tính Thuế TNCN 2027 (Hộ &gt; 1 tỷ đến 10 tỷ/năm)</h2>
+        <p class="card-sub">Giúp chủ hộ thấy ngay chênh lệch bao nhiêu triệu đồng giữa tính % trực tiếp trên doanh thu và tính trên lợi nhuận thực tế (Doanh thu trừ chi phí có hóa đơn đầu vào hợp lệ).</p>
+
+        <div class="form-grid" style="margin-bottom: 14px;">
+          <div class="field">
+            <label for="inputValidCost">Tổng chi phí hợp lệ CÓ hóa đơn đầu vào / năm (₫)</label>
+            <input id="inputValidCost" type="text" inputmode="numeric" class="input tabular money-input" placeholder="Ví dụ: 1.150.000.000">
+            <span class="field-hint">Nhập tiền hàng nhập, thuê mặt bằng, điện nước, vận chuyển, nhân công có chứng từ hợp lệ.</span>
+          </div>
+
+          <div class="field">
+            <label for="incomeTaxRate">Thuế suất TNCN trên lợi nhuận (tham khảo 2027)</label>
+            <select id="incomeTaxRate" class="select">
+              <option value="15">15% (Mặc định tham khảo hộ 1–10 tỷ)</option>
+              <option value="17">17% (Kịch bản mô phỏng)</option>
+              <option value="20">20% (Kịch bản mô phỏng)</option>
+            </select>
+            <span class="field-hint">Doanh thu &amp; ngành nghề lấy tự động từ Tab 1.</span>
+          </div>
+        </div>
+
+        <div id="compareAdviceBox" class="status-box info">
+          <div class="status-title" id="compareAdviceTitle">Gợi ý chọn cách tính</div>
+          <div id="compareAdviceText">Hãy nhập doanh thu ở Tab 1 hoặc bấm "Nạp mẫu Quán Phở" để xem ngay chênh lệch.</div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card" id="cardMethod1">
+            <span class="compare-tag" id="tagMethod1">Cách 1 · Đơn giản</span>
+            <h3>Tính % trực tiếp trên doanh thu</h3>
+            <div class="compare-amount tabular" id="cmpMethod1Amt">0 ₫</div>
+            <div class="field-hint" id="cmpMethod1Detail">Không cần giải trình hóa đơn chi phí đầu vào.</div>
+          </div>
+
+          <div class="compare-card" id="cardMethod2">
+            <span class="compare-tag" id="tagMethod2">Cách 2 · Trừ chi phí</span>
+            <h3>Tính trên lợi nhuận thực tế</h3>
+            <div class="compare-amount tabular" id="cmpMethod2Amt">0 ₫</div>
+            <div class="field-hint" id="cmpMethod2Detail">Lợi nhuận chịu thuế: 0 ₫ × 15%</div>
+          </div>
+        </div>
+
+        <div class="bar-chart">
+          <div>
+            <div class="bar-row-label"><span>Cách 1 — Thuế TNCN theo % doanh thu</span><span class="tabular" id="barLabel1">0 ₫</span></div>
+            <div class="bar-track"><div class="bar-fill" id="barFill1"></div></div>
+          </div>
+          <div>
+            <div class="bar-row-label"><span>Cách 2 — Thuế TNCN theo (Doanh thu − Chi phí)</span><span class="tabular" id="barLabel2">0 ₫</span></div>
+            <div class="bar-track"><div class="bar-fill gold" id="barFill2"></div></div>
+          </div>
+        </div>
+
+        <div class="three-col" style="margin-top: 16px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Chênh lệch / năm</div>
+            <div class="kpi-value tabular" id="cmpDiff">0 ₫</div>
+            <div class="kpi-meta" id="cmpDiffSub">Số tiền tiết kiệm được khi chọn cách tối ưu</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Điểm hòa vốn hóa đơn đầu vào</div>
+            <div class="kpi-value tabular" id="cmpBreakeven">0 ₫</div>
+            <div class="kpi-meta">Tổng chi phí hợp lệ tối thiểu để Cách 2 hòa vốn Cách 1</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Cần gom thêm hóa đơn đầu vào</div>
+            <div class="kpi-value tabular" id="cmpNeedMore">0 ₫</div>
+            <div class="kpi-meta" id="cmpNeedMoreSub">So với mức chi phí bạn vừa nhập</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ĐỌC SAO KÊ NGÂN HÀNG & BÁO CÁO SÀN -->
+    <section id="tab-statement" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2>Đọc Sao Kê Ngân Hàng &amp; Sàn TMĐT (100% Trên Máy Bạn)</h2>
+        <p class="card-sub">Chọn file <code>.csv</code> / <code>.tsv</code> hoặc dán trực tiếp bảng từ Excel. Tự bỏ qua tiền chi ra, tự nhận diện giao dịch chuyển khoản nội bộ, nạp vốn, hoàn tiền, vay/trả nợ để bạn tick bật/tắt 1 chạm.</p>
+
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Chọn hoặc kéo thả file sao kê CSV">
+          <div class="dropzone-icon">📂</div>
+          <div class="dropzone-title">Bấm để chọn file sao kê (.csv, .tsv, .txt) hoặc kéo thả vào đây</div>
+          <div class="dropzone-sub">File chỉ mở trong trình duyệt — tuyệt đối không tải lên mạng</div>
+          <div class="bank-pills">
+            <span class="pill">Vietcombank</span>
+            <span class="pill">Techcombank</span>
+            <span class="pill">MB Bank</span>
+            <span class="pill">ACB</span>
+            <span class="pill">VietinBank</span>
+            <span class="pill">BIDV</span>
+            <span class="pill">Shopee</span>
+            <span class="pill">TikTok Shop</span>
+          </div>
+          <input id="fileStatementInput" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" hidden>
+        </div>
+
+        <div class="field" style="margin-top: 14px;">
+          <label for="pasteStatement">Hoặc dán trực tiếp bảng sao kê copy từ Excel / Google Sheets:</label>
+          <textarea id="pasteStatement" class="textarea" placeholder="Ví dụ:&#10;Ngày GD&#9;Ghi có&#9;Nội dung&#10;05/01/2026&#9;1.250.000&#9;Khach thanh toan don hang 101&#10;08/01/2026&#9;10.000.000&#9;Chuyen khoan noi bo nap von"></textarea>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button type="button" id="btnParsePaste" class="btn btn-primary">Phân tích bảng đã dán</button>
+            <button type="button" id="btnLoadSampleCsv" class="btn btn-outline btn-sm">Thử mẫu sao kê có sẵn</button>
+          </div>
+          <div class="toolbar-group">
+            <span class="pill info" id="freeLimitNotice">Bản Miễn phí: đọc tối đa 50 dòng/lần</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="statementLimitBanner" class="status-box warn" hidden>
+        <div class="status-title">Đã hiển thị 50 dòng đầu (giới hạn Bản Miễn phí)</div>
+        <div id="statementLimitText">File của bạn có nhiều hơn 50 dòng. Nâng cấp Pro Trọn Đời (199.000đ mua đứt 1 lần) để đọc không giới hạn hàng chục nghìn giao dịch mỗi năm.</div>
+        <div style="margin-top: 10px;">
+          <button type="button" class="btn btn-gold btn-sm" id="btnUpgradeFromLimit">⭐ Mở khóa không giới hạn (199k)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar" style="margin-top: 0;">
+          <div>
+            <h2 style="margin-bottom: 2px;">Danh sách tiền vào (<span id="txSourceLabel">Chưa nạp file</span>)</h2>
+            <p class="card-sub" style="margin: 0;" id="txSummaryText">Chưa có giao dịch nào.</p>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" id="btnSyncToQuarters" class="btn btn-primary btn-sm">✓ Đưa tổng thực thu sang Đối chiếu Quý</button>
+            <button type="button" id="btnClearTx" class="btn btn-danger btn-sm">Xóa dữ liệu sao kê</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <input id="txSearch" type="search" class="input" style="min-height: 40px; width: 220px;" placeholder="Tìm nội dung giao dịch...">
+            <select id="txQuarterFilter" class="select" style="min-height: 40px; width: 130px;">
+              <option value="all">Tất cả quý</option>
+              <option value="1">Quý 1</option>
+              <option value="2">Quý 2</option>
+              <option value="3">Quý 3</option>
+              <option value="4">Quý 4</option>
+            </select>
+            <select id="txStatusFilter" class="select" style="min-height: 40px; width: 185px;">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="included">Tính vào doanh thu</option>
+              <option value="excluded">Đang loại trừ</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <span class="pill ok tabular" id="txIncludedBadge">Tính DT: 0 ₫</span>
+            <span class="pill warn tabular" id="txExcludedBadge">Loại trừ: 0 ₫</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tính DT</th>
+                <th>Ngày</th>
+                <th>Quý</th>
+                <th>Nội dung / Nguồn</th>
+                <th>Gợi ý lọc</th>
+                <th class="num-col">Số tiền vào</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody">
+              <tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">Chưa có giao dịch. Hãy chọn file CSV hoặc bấm "⚡ Nạp mẫu" ở đầu trang.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="toolbar" id="txPagination" hidden>
+          <span class="field-hint" id="txPageInfo"></span>
+          <div class="toolbar-group">
+            <button type="button" id="btnPrevPage" class="btn btn-outline btn-sm">← Trước</button>
+            <button type="button" id="btnNextPage" class="btn btn-outline btn-sm">Sau →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ĐỐI CHIẾU QUÝ & XUẤT SỔ -->
+    <section id="tab-reconcile" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2>Bảng Đối Chiếu Lệch Hóa Đơn Điện Tử Theo Quý (Q1–Q4)</h2>
+        <p class="card-sub">So sánh tổng tiền bán hàng thực thu (Chuyển khoản + Tiền mặt + Sàn TMĐT) với tổng Hóa đơn điện tử đã xuất từng quý.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Quý</th>
+                <th class="num-col">CK Ngân hàng (₫)</th>
+                <th class="num-col">Tiền mặt (₫)</th>
+                <th class="num-col">Sàn TMĐT (₫)</th>
+                <th class="num-col">Tổng thực thu</th>
+                <th class="num-col">HĐĐT đã xuất (₫)</th>
+                <th class="num-col">Chênh lệch</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="quarterTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="reconcileSummaryBox" class="status-box info" style="margin-top: 14px;">
+          <div class="status-title" id="reconcileSummaryTitle">Tổng kết đối chiếu cả năm</div>
+          <div id="reconcileSummaryText">Nhập số liệu từng quý hoặc đồng bộ từ Tab Đọc Sao Kê.</div>
+        </div>
+
+        <div class="toolbar" style="margin-top: 16px;">
+          <div class="toolbar-group">
+            <button type="button" id="btnSyncQuartersToCalc" class="btn btn-outline btn-sm">↑ Cập nhật tổng 4 Quý lên Tab 1</button>
+            <button type="button" id="btnExportCsv" class="btn btn-primary">⬇ Xuất Sổ Excel (.CSV UTF-8)</button>
+            <button type="button" id="btnPrintPdf" class="btn btn-outline">🖨 In Sổ / Xuất PDF A4</button>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" id="btnBackupJson" class="btn btn-outline btn-sm">💾 Sao lưu (.json)</button>
+            <button type="button" id="btnRestoreJson" class="btn btn-outline btn-sm">📥 Khôi phục (.json)</button>
+            <input id="fileRestoreInput" type="file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+        <p class="field-hint" style="margin: 6px 0 0;">Sổ xuất ra tự động chọn đúng mẫu <strong>S1a-HKD</strong> (khi doanh thu năm ≤ ngưỡng miễn thuế) hoặc <strong>S2a-HKD</strong> (khi vượt ngưỡng) tham khảo Thông tư 152/2025/TT-BTC, lưu trữ tối thiểu 5 năm.</p>
+      </div>
+    </section>
+
+    <!-- TAB 5: HỎI ĐÁP & HƯỚNG DẪN -->
+    <section id="tab-faq" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2>Hướng dẫn nhanh cách lấy file sao kê trên điện thoại / máy tính</h2>
+        <div class="three-col">
+          <div class="plan-box">
+            <h3>Ngân hàng VN</h3>
+            <p class="field-hint">Mở Vietcombank, Techcombank, MB, ACB, VietinBank hoặc BIDV (bản Web hoặc xuất sao kê PDF/Excel → lưu thành <code>.csv</code> hoặc copy vùng bảng dán thẳng vào Tab 3).</p>
+          </div>
+          <div class="plan-box">
+            <h3>Shopee / TikTok Shop</h3>
+            <p class="field-hint">Vào Kênh người bán → Doanh thu / Báo cáo đã quyết toán → Xuất Excel/CSV → thả thẳng vào Tab 3. Nhớ tick <em>"Sàn đã khấu trừ tại nguồn"</em> ở Tab 1 nếu đã bị trừ.</p>
+          </div>
+          <div class="plan-box">
+            <h3>Cài ra màn hình chính</h3>
+            <p class="field-hint"><strong>iPhone (Safari):</strong> Chia sẻ → Thêm vào MH chính.<br><strong>Android / Edge:</strong> Menu ⋮ → Cài đặt ứng dụng. Dùng mượt kể cả khi mất mạng!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Câu hỏi thường gặp (FAQ)</h2>
+        <details class="faq-item" open>
+          <summary>Ngưỡng miễn thuế hộ kinh doanh 2026–2027 là bao nhiêu?</summary>
+          <div class="faq-body">Theo cấu hình mặc định 2026–2027 trên Sổ Thuế HKD (TaxNeo), hộ kinh doanh có tổng doanh thu năm từ <strong>1.000.000.000 đồng (1 tỷ đồng)</strong> trở xuống thuộc diện miễn thuế GTGT và TNCN (0 đồng). Tuy nhiên, chủ hộ vẫn cần ghi chép sổ doanh thu (mẫu S1a-HKD) và thực hiện thông báo doanh thu thực tế định kỳ với cơ quan Thuế. Bạn có thể chọn các ngưỡng khác trong dropdown để mô phỏng kịch bản riêng.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Tải file sao kê ngân hàng lên Sổ Thuế HKD có an toàn không?</summary>
+          <div class="faq-body">Hoàn toàn an toàn vì TaxNeo hoạt động <strong>100% Local-First Offline</strong> ngay trong trình duyệt. Toàn bộ file sao kê ngân hàng, doanh thu và hóa đơn chỉ xử lý và lưu trên thiết bị của bạn (<code>IndexedDB</code> / <code>localStorage</code>), không gửi 1 byte nào lên bất kỳ máy chủ nào.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Hộ kinh doanh vượt 1 tỷ đồng/năm phải tính thuế theo 5 nhóm ngành nào?</summary>
+          <div class="faq-body">Tham khảo Thông tư 40/2021/TT-BTC và quy định hiện hành: (1) Phân phối, cung cấp hàng hóa: GTGT 1% + TNCN 0,5% = 1,5%; (2) Dịch vụ không bao thầu NVL: GTGT 5% + TNCN 2% = 7%; (3) Sản xuất, vận tải, dịch vụ gắn hàng hóa, ăn uống: GTGT 3% + TNCN 1,5% = 4,5%; (4) Cho thuê tài sản: GTGT 5% + TNCN 5% = 10%; (5) Hoạt động khác: GTGT 2% + TNCN 1% (có thể tự sửa tỷ lệ nếu ngành đặc thù).</div>
+        </details>
+        <details class="faq-item">
+          <summary>So sánh 2 cách tính thuế TNCN 2027 áp dụng cho ai?</summary>
+          <div class="faq-body">Chủ hộ có doanh thu từ trên 1 tỷ đến 10 tỷ đồng/năm nên so sánh giữa <strong>Cách 1</strong> (tính tỷ lệ % trực tiếp trên doanh thu, đơn giản) và <strong>Cách 2</strong> (tính trên lợi nhuận = Doanh thu trừ Chi phí hợp lệ có hóa đơn đầu vào, nhân thuế suất tham khảo 15%). TaxNeo tự tính số tiền tiết kiệm và điểm hòa vốn hóa đơn đầu vào cần gom.</div>
+        </details>
+        <details class="faq-item">
+          <summary>File Sổ doanh thu Excel xuất ra có bị lỗi font tiếng Việt không?</summary>
+          <div class="faq-body">Không. TaxNeo xuất file <code>.CSV</code> chuẩn <strong>UTF-8 with BOM</strong> kèm bảo vệ chống lỗi công thức Excel, mở thẳng bằng Microsoft Excel tiếng Việt sắc nét không lỗi dấu theo bố cục S1a-HKD hoặc S2a-HKD (Thông tư 152/2025/TT-BTC).</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Vùng in PDF A4 ẩn trên màn hình -->
+    <section id="printLedger" class="print-ledger" aria-hidden="true"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="disclaimer"><strong>Lưu ý miễn trừ trách nhiệm pháp lý:</strong> Công cụ hỗ trợ ghi chép sổ doanh thu, đối chiếu sao kê cục bộ và ước tính thuế tham khảo theo quy định hiện hành 2026–2027; không thay thế phần mềm phát hành hóa đơn điện tử hay tư vấn thuế chính thức từ cơ quan Thuế.</p>
+      <p class="footer-links">
+        <strong>Sổ Thuế HKD — TaxNeo v1.0.0</strong> ·
+        <a href="/privacy.html">Chính sách bảo mật</a> ·
+        <a href="/llms.txt">llms.txt</a> ·
+        <a href="https://bio.cuongthethoi.com" target="_blank" rel="noopener noreferrer">Cổng liên hệ chính thức</a> ·
+        <a href="https://github.com/cuongneo/SoThueHKD" target="_blank" rel="noopener noreferrer">GitHub công khai</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal Nâng cấp Pro -->
+  <div id="proModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="proModalTitle">⭐ Mở khóa TaxNeo Pro Trọn Đời</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="proModal" aria-label="Đóng">✕</button>
+      </div>
+      <p class="card-sub" style="margin-bottom: 10px;">Mua đứt 1 lần — không phí gia hạn hàng tháng — kích hoạt 100% offline bằng chữ ký số ECDSA P-256.</p>
+
+      <div class="plan-compare">
+        <div class="plan-box">
+          <strong>Miễn phí vĩnh viễn</strong>
+          <div class="plan-price">0 ₫</div>
+          <ul>
+            <li>Tính thuế 2026–2027 đầy đủ</li>
+            <li>So sánh 2 cách tính 2027</li>
+            <li>Nhập tay đối chiếu 4 Quý</li>
+            <li>Đọc sao kê tối đa 50 dòng/lần</li>
+            <li>Quản lý 1 hộ kinh doanh</li>
+          </ul>
+        </div>
+        <div class="plan-box pro">
+          <strong>Bản Pro Trọn Đời</strong>
+          <div class="plan-price">199.000 ₫</div>
+          <ul>
+            <li>Đọc sao kê <strong>không giới hạn</strong> dòng</li>
+            <li>Quản lý <strong>nhiều cửa hàng / HKD</strong></li>
+            <li>Xuất CSV &amp; In PDF đầy đủ không giới hạn</li>
+            <li>Sao lưu &amp; khôi phục file <code>.json</code></li>
+            <li>Dùng offline trọn đời trên trình duyệt này</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="proActiveBox" class="status-box ok" hidden>
+        <div class="status-title">✓ Thiết bị đã kích hoạt TaxNeo Pro Trọn Đời</div>
+        <div id="proActiveInfo"></div>
+        <button type="button" id="btnRemovePro" class="btn btn-outline btn-sm" style="margin-top: 8px;">Gỡ mã khỏi trình duyệt này</button>
+      </div>
+
+      <div class="status-box info" style="margin-top: 12px;">
+        <div class="status-title">Cách nhận mã kích hoạt chính chủ</div>
+        <p style="margin: 4px 0 8px; font-size: 0.92rem;">Liên hệ trực tiếp qua cổng thông tin chính thức để nhận mã mở khóa <code>TXN1-...</code> mang tên hộ kinh doanh của bạn (không qua trung gian).</p>
+        <a class="btn btn-primary btn-sm" href="https://bio.cuongthethoi.com" target="_blank" rel="noopener noreferrer">Mở cổng liên hệ bio.cuongthethoi.com ↗</a>
+      </div>
+
+      <div class="field" style="margin-top: 14px;">
+        <label for="proKeyInput">Đã có mã mở khóa? Dán mã TXN1-... vào đây:</label>
+        <textarea id="proKeyInput" class="textarea" style="min-height: 78px;" placeholder="TXN1-..."></textarea>
+        <span id="proKeyFeedback" class="field-hint"></span>
+      </div>
+      <div class="toolbar" style="margin-bottom: 0;">
+        <button type="button" id="btnActivatePro" class="btn btn-gold">Kích hoạt Pro Offline</button>
+        <button type="button" class="btn btn-outline" data-close-modal="proModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Quản lý Hộ Kinh Doanh -->
+  <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="profileModalTitle">Thông tin Hộ kinh doanh</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="profileModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="field field-full">
+          <label for="profName">Tên Hộ kinh doanh / Cửa hàng</label>
+          <input id="profName" type="text" class="input" placeholder="Ví dụ: Quán Phở Bắc Gia Truyền">
+        </div>
+        <div class="field">
+          <label for="profTaxCode">Mã số thuế (tùy chọn)</label>
+          <input id="profTaxCode" type="text" class="input" placeholder="Chỉ lưu trên máy bạn">
+        </div>
+        <div class="field">
+          <label for="profYear">Năm kê khai</label>
+          <select id="profYear" class="select">
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label for="profAddress">Địa chỉ kinh doanh (in trên sổ S1a/S2a)</label>
+          <input id="profAddress" type="text" class="input" placeholder="Số nhà, phường/xã, quận/huyện, tỉnh/thành">
+        </div>
+      </div>
+      <div class="toolbar" style="margin-top: 16px; margin-bottom: 0;">
+        <div class="toolbar-group">
+          <button type="button" id="btnSaveProfile" class="btn btn-primary">Lưu thông tin</button>
+          <button type="button" id="btnAddNewProfile" class="btn btn-outline">+ Thêm hộ mới (Pro)</button>
+        </div>
+        <button type="button" id="btnDeleteProfile" class="btn btn-danger btn-sm">Xóa hộ này</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/tax-engine.js"></script>
+  <script src="/parser.js"></script>
+  <script src="/license.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
