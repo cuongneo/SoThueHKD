@@ -262,7 +262,78 @@
     }
   }
 
+  function buildProOrderMessage(name) {
+    var cleanName = String(name || '').trim() || 'Hộ kinh doanh của tôi';
+    return 'Đăng ký TaxNeo Pro Trọn Đời (199.000đ) — Tên HKD: ' + cleanName;
+  }
+
+  function updateProOrderPreview() {
+    var nameInput = $('proOrderBizName');
+    var msgBox = $('proOrderMessage');
+    if (msgBox) {
+      msgBox.value = buildProOrderMessage(nameInput ? nameInput.value : '');
+    }
+  }
+
+  function syncProOrderForm() {
+    var nameInput = $('proOrderBizName');
+    var p = getActiveProfile();
+    if (nameInput) {
+      nameInput.value = p && p.name ? p.name : '';
+    }
+    var copyFb = $('proOrderCopyFeedback');
+    if (copyFb) {
+      copyFb.textContent = '';
+      copyFb.className = 'field-hint pro-copy-feedback';
+    }
+    updateProOrderPreview();
+  }
+
+  function copyProOrderMessage() {
+    var msgBox = $('proOrderMessage');
+    var copyFb = $('proOrderCopyFeedback');
+    var nameInput = $('proOrderBizName');
+    var text = buildProOrderMessage(nameInput ? nameInput.value : (msgBox ? msgBox.value : ''));
+    if (msgBox) msgBox.value = text;
+
+    function markCopied() {
+      if (copyFb) {
+        copyFb.textContent = 'Đã sao chép! Hãy dán gửi qua Messenger bên dưới';
+        copyFb.className = 'field-hint pro-copy-feedback is-ok';
+      }
+      showToast('Đã sao chép! Hãy dán gửi qua Messenger bên dưới.');
+    }
+
+    function fallbackCopy() {
+      try {
+        if (msgBox) {
+          msgBox.focus();
+          msgBox.select();
+          msgBox.setSelectionRange(0, msgBox.value.length);
+          var ok = document.execCommand && document.execCommand('copy');
+          if (ok) {
+            markCopied();
+            return;
+          }
+        }
+      } catch (err) {
+        // ignore fallback errors
+      }
+      if (copyFb) {
+        copyFb.textContent = 'Không tự sao chép được — hãy bấm giữ ô nội dung phía trên để copy.';
+        copyFb.className = 'field-hint pro-copy-feedback is-warn';
+      }
+    }
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  }
+
   function openModal(id) {
+    if (id === 'proModal') syncProOrderForm();
     var m = $(id);
     if (m) m.classList.add('open');
   }
@@ -1412,6 +1483,19 @@
     // Pro Modal
     $('btnOpenPro').addEventListener('click', function () { openModal('proModal'); });
     $('btnUpgradeFromLimit').addEventListener('click', function () { openModal('proModal'); });
+    if ($('proOrderBizName')) {
+      $('proOrderBizName').addEventListener('input', function () {
+        updateProOrderPreview();
+        var copyFb = $('proOrderCopyFeedback');
+        if (copyFb) {
+          copyFb.textContent = '';
+          copyFb.className = 'field-hint pro-copy-feedback';
+        }
+      });
+    }
+    if ($('btnCopyOrderMsg')) {
+      $('btnCopyOrderMsg').addEventListener('click', copyProOrderMessage);
+    }
     $('btnActivatePro').addEventListener('click', function () {
       var code = $('proKeyInput').value.trim();
       var fb = $('proKeyFeedback');

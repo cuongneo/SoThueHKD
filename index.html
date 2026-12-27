@@ -607,6 +607,16 @@
   <footer class="site-footer">
     <div class="container">
       <p class="disclaimer"><strong>Lưu ý miễn trừ trách nhiệm pháp lý:</strong> Công cụ hỗ trợ ghi chép sổ doanh thu, đối chiếu sao kê cục bộ và ước tính thuế tham khảo theo quy định hiện hành 2026–2027; không thay thế phần mềm phát hành hóa đơn điện tử hay tư vấn thuế chính thức từ cơ quan Thuế.</p>
+      <nav class="eco-footer" aria-label="Hệ sinh thái Phần mềm NeoC">
+        <span class="eco-footer-label">Hệ sinh thái Phần mềm NeoC:</span>
+        <a href="https://keepdriveneo.cuongthethoi.com" target="_blank" rel="noopener noreferrer">KeepDriveNeo</a>
+        <a href="https://sweepneo.cuongthethoi.com" target="_blank" rel="noopener noreferrer">SweepNeo</a>
+        <a href="https://tickneo.cuongthethoi.com" target="_blank" rel="noopener noreferrer">TickNeo</a>
+        <a href="https://frameneo.cuongthethoi.com" target="_blank" rel="noopener noreferrer">FrameNeo</a>
+        <a href="https://screenshield.cuongthethoi.com" target="_blank" rel="noopener noreferrer">ScreenShield Neo</a>
+        <a href="https://www.cuongthethoi.com" target="_blank" rel="noopener noreferrer">cuongthethoi.com</a>
+        <a href="https://bio.cuongthethoi.com" target="_blank" rel="noopener noreferrer">bio.cuongthethoi.com</a>
+      </nav>
       <p class="footer-links">
         <strong>Sổ Thuế HKD — TaxNeo v1.0.0</strong> ·
         <a href="/privacy.html">Chính sách bảo mật</a> ·
@@ -657,20 +667,50 @@
         <button type="button" id="btnRemovePro" class="btn btn-outline btn-sm" style="margin-top: 8px;">Gỡ mã khỏi trình duyệt này</button>
       </div>
 
-      <div class="status-box info" style="margin-top: 12px;">
-        <div class="status-title">Cách nhận mã kích hoạt chính chủ</div>
-        <p style="margin: 4px 0 8px; font-size: 0.92rem;">Liên hệ trực tiếp qua cổng thông tin chính thức để nhận mã mở khóa <code>TXN1-...</code> mang tên hộ kinh doanh của bạn (không qua trung gian).</p>
-        <a class="btn btn-primary btn-sm" href="https://bio.cuongthethoi.com" target="_blank" rel="noopener noreferrer">Mở cổng liên hệ bio.cuongthethoi.com ↗</a>
-      </div>
+      <div class="pro-steps">
+        <div class="pro-step">
+          <div class="pro-step-head">
+            <span class="pro-step-num">1</span>
+            <strong>Bước 1 — Tạo nội dung đăng ký 1 chạm</strong>
+          </div>
+          <div class="field pro-step-field">
+            <label for="proOrderBizName">Tên Hộ kinh doanh / Cửa hàng (ghi trên mã bản quyền):</label>
+            <input id="proOrderBizName" type="text" class="input" maxlength="120" placeholder="Ví dụ: Quán Phở Bắc Gia Truyền">
+          </div>
+          <textarea id="proOrderMessage" class="textarea pro-order-msg" readonly aria-label="Nội dung đăng ký TaxNeo Pro"></textarea>
+          <div class="pro-step-actions">
+            <button type="button" id="btnCopyOrderMsg" class="btn btn-primary btn-sm">📋 Sao chép nội dung đăng ký</button>
+            <span id="proOrderCopyFeedback" class="field-hint pro-copy-feedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
 
-      <div class="field" style="margin-top: 14px;">
-        <label for="proKeyInput">Đã có mã mở khóa? Dán mã TXN1-... vào đây:</label>
-        <textarea id="proKeyInput" class="textarea" style="min-height: 78px;" placeholder="TXN1-..."></textarea>
-        <span id="proKeyFeedback" class="field-hint"></span>
-      </div>
-      <div class="toolbar" style="margin-bottom: 0;">
-        <button type="button" id="btnActivatePro" class="btn btn-gold">Kích hoạt Pro Offline</button>
-        <button type="button" class="btn btn-outline" data-close-modal="proModal">Đóng</button>
+        <div class="pro-step">
+          <div class="pro-step-head">
+            <span class="pro-step-num">2</span>
+            <strong>Bước 2 — Thanh toán &amp; Nhận mã TXN1-... mang tên HKD</strong>
+          </div>
+          <div class="pro-step-actions pro-pay-actions">
+            <a class="btn btn-primary btn-sm" href="https://m.me/trangvicazo" target="_blank" rel="noopener noreferrer">💬 Gửi qua Messenger chính chủ (Nhận VietQR &amp; Mã ngay)</a>
+            <a class="btn btn-outline btn-sm" href="https://bio.cuongthethoi.com/?lang=vi#sec-contact" target="_blank" rel="noopener noreferrer">🏦 Xem mã VietQR trên Cổng chính thức</a>
+          </div>
+          <p class="pro-trust-note">Mã chữ ký số ECDSA P-256 cấp riêng theo tên Hộ kinh doanh, dùng trọn đời không phí gia hạn, lưu lại mã để kích hoạt khi đổi máy.</p>
+        </div>
+
+        <div class="pro-step pro-step-last">
+          <div class="pro-step-head">
+            <span class="pro-step-num">3</span>
+            <strong>Bước 3 — Kích hoạt Offline</strong>
+          </div>
+          <div class="field pro-step-field">
+            <label for="proKeyInput">Đã có mã mở khóa? Dán mã TXN1-... vào đây:</label>
+            <textarea id="proKeyInput" class="textarea pro-key-input" placeholder="TXN1-..."></textarea>
+            <span id="proKeyFeedback" class="field-hint"></span>
+          </div>
+          <div class="toolbar pro-modal-toolbar">
+            <button type="button" id="btnActivatePro" class="btn btn-gold">Kích hoạt Pro Offline</button>
+            <button type="button" class="btn btn-outline" data-close-modal="proModal">Đóng</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
