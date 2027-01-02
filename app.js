@@ -459,6 +459,7 @@
 
     $('inputValidCost').value = formatInputMoney(p.validCost);
     $('incomeTaxRate').value = String(p.incomeTaxRate || Engine.DEFAULT_INCOME_TAX_RATE);
+    if ($('quickYearSelect')) $('quickYearSelect').value = p.year === '2027' ? '2027' : '2026';
 
     renderQuarterTable();
     recalculateAll();
@@ -831,8 +832,21 @@
     state.txPage = 1;
     saveTransactions(state.activeProfileId, rows, res.source);
     renderTransactionsTable();
+    var p = getActiveProfile();
+    var yearsFound = {};
+    for (var yi = 0; yi < rows.length; yi++) {
+      if (rows[yi].dateIso && rows[yi].dateIso.length >= 4) {
+        var yr = rows[yi].dateIso.slice(0, 4);
+        if (yr === '2026' || yr === '2027') yearsFound[yr] = true;
+      }
+    }
+    var yKeys = Object.keys(yearsFound);
+    var yearHint = '';
+    if (p && yKeys.length === 1 && yKeys[0] !== (p.year || '2026')) {
+      yearHint = ' Gợi ý: đổi Kỳ sổ sang ' + yKeys[0] + ' ở Tab 4 khi xuất sổ.';
+    }
     showToast(
-      'Đã đọc ' + rows.length + ' dòng tiền vào từ ' + res.source + (res.skippedOutgoing > 0 ? ' (bỏ qua ' + res.skippedOutgoing + ' khoản chi ra).' : '.')
+      'Đã đọc ' + rows.length + ' dòng tiền vào từ ' + res.source + (res.skippedOutgoing > 0 ? ' (bỏ qua ' + res.skippedOutgoing + ' khoản chi ra).' : '.') + yearHint
     );
   }
 
@@ -1271,12 +1285,13 @@
       var p = getActiveProfile();
       p.name = $('profName').value.trim() || 'Hộ kinh doanh của tôi';
       p.taxCode = $('profTaxCode').value.trim();
-      p.year = $('profYear').value;
+      p.year = $('profYear').value === '2027' ? '2027' : '2026';
       p.address = $('profAddress').value.trim();
+      if ($('quickYearSelect')) $('quickYearSelect').value = p.year;
       saveStateMeta();
       renderProfileSelect();
       closeModal('profileModal');
-      showToast('Đã lưu thông tin hộ kinh doanh.');
+      showToast('Đã lưu thông tin hộ kinh doanh (kỳ sổ ' + p.year + ').');
     });
 
     $('btnAddNewProfile').addEventListener('click', function () {
@@ -1487,6 +1502,15 @@
     });
 
     // Tab 4 actions
+    if ($('quickYearSelect')) {
+      $('quickYearSelect').addEventListener('change', function (e) {
+        var p = getActiveProfile();
+        p.year = e.target.value === '2027' ? '2027' : '2026';
+        if ($('profYear')) $('profYear').value = p.year;
+        saveStateMeta();
+        showToast('Đã chuyển kỳ xuất sổ sang năm ' + p.year + '.');
+      });
+    }
     $('btnSyncQuartersToCalc').addEventListener('click', syncQuartersToCalc);
     $('btnExportCsv').addEventListener('click', exportLedgerCsv);
     $('btnPrintPdf').addEventListener('click', function () {
@@ -1509,9 +1533,16 @@
       }
     });
 
-    // Pro Modal
+    // Pro Modal (CSP-safe data-open-pro triggers)
     $('btnOpenPro').addEventListener('click', function () { openModal('proModal'); });
-    $('btnUpgradeFromLimit').addEventListener('click', function () { openModal('proModal'); });
+    $('btnUpgradeFromLimit').addEventListener('click', function () { openModal('proModal', 'PRO'); });
+    var openProBtns = document.querySelectorAll('[data-open-pro]');
+    for (var op = 0; op < openProBtns.length; op++) {
+      openProBtns[op].addEventListener('click', function (e) {
+        var tier = e.currentTarget.getAttribute('data-open-pro') || '';
+        openModal('proModal', tier === 'AGENCY' ? 'AGENCY' : 'PRO');
+      });
+    }
     if ($('proOrderTierSelect')) {
       $('proOrderTierSelect').addEventListener('change', function () {
         updateProOrderPreview();

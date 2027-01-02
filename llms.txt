@@ -7,7 +7,7 @@
 - Chính sách bảo mật: https://sothue.cuongthethoi.com/privacy.html
 - Kho công khai (Kiểu A — chỉ mã nguồn web công khai): https://github.com/cuongneo/SoThueHKD
 - Cổng liên hệ & nâng cấp Pro chính chủ: https://bio.cuongthethoi.com
-- Phiên bản hiện tại: v1.0.0 (phát hành 27/12/2026)
+- Phiên bản hiện tại: v1.0.0 (cập nhật 02/01/2027)
 
 ## Cam kết bảo mật cốt lõi
 - 100% xử lý cục bộ trong trình duyệt (`IndexedDB` & `localStorage`).
@@ -46,11 +46,11 @@
 tính thuế hộ kinh doanh 2026 2027, ngưỡng miễn thuế hộ kinh doanh 1 tỷ, sổ doanh thu hộ kinh doanh excel, S1a-HKD, S2a-HKD, cách đối chiếu sao kê ngân hàng hộ kinh doanh, so sánh cách tính thuế TNCN 2027.
 
 ## Hệ sinh thái phần mềm NeoC
-- KeepDriveNeo v3.3.9: https://keepdriveneo.cuongthethoi.com — Quản lý & chuyển dữ liệu Google Drive / Đa Cloud cục bộ (Windows & macOS).
+- KeepDriveNeo v3.3.10: https://keepdriveneo.cuongthethoi.com — Quản lý & chuyển dữ liệu Google Drive / Đa Cloud cục bộ (Windows & macOS).
 - SweepNeo v1.2.3: https://sweepneo.cuongthethoi.com — Dọn rác máy tính an toàn vào Thùng rác (Windows & macOS).
-- TickNeo v2.3.3: https://tickneo.cuongthethoi.com — Nhắc việc AI (TickAI) & Quản lý việc hằng ngày (TickDaily).
+- TickNeo v2.4.1: https://tickneo.cuongthethoi.com — Nhắc việc AI (TickAI) & Quản lý việc hằng ngày (TickDaily).
 - FrameNeo v2.1.0: https://frameneo.cuongthethoi.com — Khung ảnh số Google Photos (Android 5.0+ & iPhone/iPad PWA).
-- ScreenShield Neo v1.0.0: https://screenshield.cuongthethoi.com — Tiện ích Chrome & Edge tự làm mờ dữ liệu nhạy cảm 100% Offline.
+- ScreenShield Neo v1.0.0: https://screenshield.cuongthethoi.com — Tiện ích Chrome & Edge tự làm mờ dữ liệu nhạy cảm 100% Offline (Chrome Web Store: https://chromewebstore.google.com/detail/screenshield-neo-%E2%80%94-privac/ofjdkjmdingoeffnjfnikmiampehffba | Edge Add-ons: https://microsoftedge.microsoft.com/addons/detail/kblmmpkkejngllikhjbnkaijilljonbe).
 - Blog & Hub chính thức: https://www.cuongthethoi.com · https://bio.cuongthethoi.com
 
 ## Lưu ý miễn trừ trách nhiệm

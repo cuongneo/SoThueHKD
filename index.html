@@ -59,8 +59,8 @@
           "@type": "AggregateOffer",
           "priceCurrency": "VND",
           "lowPrice": "0",
-          "highPrice": "199000",
-          "offerCount": "2"
+          "highPrice": "990000",
+          "offerCount": "3"
         }
       },
       {
@@ -77,13 +77,22 @@
             "@type": "Offer",
             "name": "Bản Miễn Phí",
             "price": "0",
-            "priceCurrency": "VND"
+            "priceCurrency": "VND",
+            "description": "Tính thuế 2026–2027, so sánh 2 cách 2027, đối chiếu Q1–Q4 nhập tay, đọc sao kê tối đa 50 dòng/lần, 1 hộ KD."
           },
           {
             "@type": "Offer",
-            "name": "Bản Pro Trọn Đời",
+            "name": "Hộ KD / Shop Sàn Pro Trọn Đời",
             "price": "199000",
-            "priceCurrency": "VND"
+            "priceCurrency": "VND",
+            "description": "Mua đứt 1 lần, đọc sao kê & sàn Shopee/TikTok không giới hạn dòng chống nộp thuế trùng 1,5%, tối đa 3 cửa hàng."
+          },
+          {
+            "@type": "Offer",
+            "name": "Đại Lý / Kế Toán Dịch Vụ Trọn Đời",
+            "price": "990000",
+            "priceCurrency": "VND",
+            "description": "Mua đứt 1 lần, quản lý không giới hạn số Hộ KD khách hàng, tách hồ sơ .json riêng từng hộ 100% offline không lộ sao kê, tiết kiệm >90% so với thuê bao 2,4–5,75tr/hộ/năm."
           }
         ]
       },
@@ -130,6 +139,22 @@
               "@type": "Answer",
               "text": "Không. TaxNeo xuất file .CSV chuẩn UTF-8 with BOM kèm chế độ chống lỗi công thức Excel, mở thẳng bằng Microsoft Excel tiếng Việt sắc nét không lỗi dấu theo bố cục S1a-HKD hoặc S2a-HKD (Thông tư 152/2025/TT-BTC)."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "Bán Shopee hoặc TikTok Shop đã bị trừ 1,5% tại nguồn thì tránh nộp thuế trùng thế nào?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Khi nhập doanh thu từ sao kê ngân hàng và báo cáo sàn, hãy bật công tắc Sàn TMĐT đã khấu trừ thuế GTGT & TNCN tại nguồn trong TaxNeo (Tab 1). Công cụ tự tách riêng phần sàn đã nộp thay 1,5% (1% GTGT + 0,5% TNCN) với doanh thu bán ngoài sàn để bạn không kê khai trùng 2 lần trước hạn thông báo doanh thu năm 31/01/2027."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kế toán dịch vụ quản lý nhiều hộ kinh doanh chọn gói nào tiết kiệm nhất?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gói Đại Lý / Kế Toán Dịch Vụ (990.000đ mua đứt trọn đời, plan AGENCY) cho phép quản lý không giới hạn số Hộ kinh doanh, tách hồ sơ .json riêng từng khách 100% offline không lộ sao kê lên cloud, đọc không giới hạn sao kê 9 ngân hàng & sàn TMĐT và in sổ S1a/S2a-HKD ký nhận nhanh — tiết kiệm hơn 90% so với thuê bao 2,4–5,75 triệu/hộ/năm."
+            }
           }
         ]
       }
@@ -164,7 +189,7 @@
   <div class="trust-strip">
     <div class="container trust-inner">
       <span>🔒 <strong>100% Offline trên máy bạn:</strong> File sao kê ngân hàng &amp; sàn TMĐT <strong>không gửi 1 byte nào lên server</strong>.</span>
-      <span id="pwaStatus">Lưu trữ an toàn trên trình duyệt · Sổ S1a/S2a-HKD</span>
+      <span id="pwaStatus">⏰ Sát hạn thông báo doanh thu năm: <strong>31/01/2027</strong> · Sổ S1a/S2a-HKD</span>
     </div>
   </div>
 
@@ -178,6 +203,7 @@
       <div class="demo-group">
         <button type="button" id="btnDemoPho" class="btn btn-primary btn-sm">⚡ Nạp mẫu Quán Phở (1,45 tỷ)</button>
         <button type="button" id="btnDemoShop" class="btn btn-outline btn-sm">⚡ Nạp mẫu Shop Online (860 tr)</button>
+        <button type="button" class="btn btn-outline btn-sm" data-open-pro="AGENCY">🏆 Kế toán 990k (∞ HKD)</button>
       </div>
     </section>
 
@@ -541,6 +567,11 @@
 
         <div class="toolbar" style="margin-top: 16px;">
           <div class="toolbar-group">
+            <label for="quickYearSelect" class="quick-year-label">Kỳ sổ:</label>
+            <select id="quickYearSelect" class="select quick-year-select" aria-label="Chọn năm kê khai xuất sổ">
+              <option value="2026">Năm 2026 (Hạn 31/01/2027)</option>
+              <option value="2027">Năm 2027 (Mở sổ mới)</option>
+            </select>
             <button type="button" id="btnSyncQuartersToCalc" class="btn btn-outline btn-sm">↑ Cập nhật tổng 4 Quý lên Tab 1</button>
             <button type="button" id="btnExportCsv" class="btn btn-primary">⬇ Xuất Sổ Excel (.CSV UTF-8)</button>
             <button type="button" id="btnPrintPdf" class="btn btn-outline">🖨 In Sổ / Xuất PDF A4</button>
@@ -576,6 +607,47 @@
       </div>
 
       <div class="card">
+        <h2>Bảng giá mua đứt trọn đời — Không phí gia hạn hàng năm</h2>
+        <p class="card-sub">Chọn đúng nhu cầu trước hạn thông báo doanh thu năm <strong>31/01/2027</strong>. Kích hoạt 100% offline bằng chữ ký số ECDSA P-256 — dữ liệu sao kê không bao giờ rời khỏi máy tính.</p>
+        <div class="plan-compare">
+          <div class="plan-box">
+            <strong>Miễn phí vĩnh viễn</strong>
+            <div class="plan-price">0 ₫</div>
+            <ul>
+              <li>Tính thuế 2026–2027 &amp; so sánh 2 cách 2027</li>
+              <li>Đối chiếu Q1–Q4 nhập tay</li>
+              <li>Đọc sao kê tối đa 50 dòng/lần</li>
+              <li>Quản lý 1 hộ kinh doanh</li>
+            </ul>
+          </div>
+          <div class="plan-box pro">
+            <strong>⭐ Hộ KD / Shop Sàn Pro</strong>
+            <div class="plan-price">199.000 ₫</div>
+            <div class="plan-roi-note">Mua đứt 1 lần · Chống nộp thuế trùng 1,5% sàn đã khấu trừ</div>
+            <ul>
+              <li>Đọc sao kê &amp; sàn Shopee/TikTok <strong>không giới hạn</strong></li>
+              <li>Quản lý tối đa <strong>3 cửa hàng</strong> của chủ hộ</li>
+              <li>Xuất CSV &amp; In PDF S1a/S2a-HKD không giới hạn</li>
+              <li>Sao lưu &amp; khôi phục file <code>.json</code> cục bộ</li>
+            </ul>
+            <button type="button" class="btn btn-gold btn-sm plan-cta-btn" data-open-pro="PRO">Chọn gói Pro 199k</button>
+          </div>
+          <div class="plan-box agency">
+            <strong>🏆 Đại Lý / Kế Toán Dịch Vụ</strong>
+            <div class="plan-price">990.000 ₫</div>
+            <div class="plan-roi-note">Tiết kiệm &gt;90% so với thuê bao 2,4–5,75tr/hộ/năm</div>
+            <ul>
+              <li><strong>Không giới hạn số Hộ KD</strong> khách hàng</li>
+              <li>Tách hồ sơ <code>.json</code> riêng từng hộ 100% offline</li>
+              <li>Không lộ sao kê khách lên bất kỳ cloud nào</li>
+              <li>In sổ S1a/S2a-HKD ký nhận bàn giao nhanh</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-sm plan-cta-btn" data-open-pro="AGENCY">Chọn gói Đại Lý 990k</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
         <h2>Câu hỏi thường gặp (FAQ)</h2>
         <details class="faq-item" open>
           <summary>Ngưỡng miễn thuế hộ kinh doanh 2026–2027 là bao nhiêu?</summary>
@@ -597,6 +669,14 @@
           <summary>File Sổ doanh thu Excel xuất ra có bị lỗi font tiếng Việt không?</summary>
           <div class="faq-body">Không. TaxNeo xuất file <code>.CSV</code> chuẩn <strong>UTF-8 with BOM</strong> kèm bảo vệ chống lỗi công thức Excel, mở thẳng bằng Microsoft Excel tiếng Việt sắc nét không lỗi dấu theo bố cục S1a-HKD hoặc S2a-HKD (Thông tư 152/2025/TT-BTC).</div>
         </details>
+        <details class="faq-item">
+          <summary>Bán Shopee / TikTok Shop đã bị trừ 1,5% tại nguồn thì tránh nộp thuế trùng thế nào?</summary>
+          <div class="faq-body">Bật công tắc <strong>"Sàn TMĐT đã khấu trừ thuế GTGT &amp; TNCN tại nguồn"</strong> ở Tab 1. TaxNeo tự tách phần thuế sàn đã nộp thay 1,5% (1% GTGT + 0,5% TNCN) khỏi doanh thu bán ngoài sàn để tránh khai trùng 2 lần trước hạn thông báo doanh thu năm <strong>31/01/2027</strong>.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Kế toán dịch vụ quản lý 10–50 hộ kinh doanh thì gói Đại Lý 990.000đ lợi hơn thuê bao ra sao?</summary>
+          <div class="faq-body">Phần mềm kế toán thuê bao thường thu <strong>2,4–5,75 triệu/hộ/năm</strong>. Gói <strong>Đại Lý / Kế Toán Dịch Vụ (990.000đ mua đứt trọn đời)</strong> cho phép quản lý <strong>không giới hạn số Hộ KD</strong>, tách hồ sơ <code>.json</code> riêng từng khách 100% offline không lộ sao kê lên mạng — tiết kiệm hơn <strong>90%</strong> ngay từ mùa sổ đầu tiên.</div>
+        </details>
       </div>
     </section>
 
@@ -609,11 +689,11 @@
       <p class="disclaimer"><strong>Lưu ý miễn trừ trách nhiệm pháp lý:</strong> Công cụ hỗ trợ ghi chép sổ doanh thu, đối chiếu sao kê cục bộ và ước tính thuế tham khảo theo quy định hiện hành 2026–2027; không thay thế phần mềm phát hành hóa đơn điện tử hay tư vấn thuế chính thức từ cơ quan Thuế.</p>
       <nav class="eco-footer" aria-label="Hệ sinh thái Phần mềm NeoC">
         <span class="eco-footer-label">Hệ sinh thái Phần mềm NeoC:</span>
-        <a href="https://keepdriveneo.cuongthethoi.com" target="_blank" rel="noopener noreferrer">KeepDriveNeo</a>
-        <a href="https://sweepneo.cuongthethoi.com" target="_blank" rel="noopener noreferrer">SweepNeo</a>
-        <a href="https://tickneo.cuongthethoi.com" target="_blank" rel="noopener noreferrer">TickNeo</a>
-        <a href="https://frameneo.cuongthethoi.com" target="_blank" rel="noopener noreferrer">FrameNeo</a>
-        <a href="https://screenshield.cuongthethoi.com" target="_blank" rel="noopener noreferrer">ScreenShield Neo</a>
+        <a href="https://keepdriveneo.cuongthethoi.com" target="_blank" rel="noopener noreferrer">KeepDriveNeo v3.3.10</a>
+        <a href="https://sweepneo.cuongthethoi.com" target="_blank" rel="noopener noreferrer">SweepNeo v1.2.3</a>
+        <a href="https://tickneo.cuongthethoi.com" target="_blank" rel="noopener noreferrer">TickNeo v2.4.1</a>
+        <a href="https://frameneo.cuongthethoi.com" target="_blank" rel="noopener noreferrer">FrameNeo v2.1.0</a>
+        <a href="https://screenshield.cuongthethoi.com" target="_blank" rel="noopener noreferrer">ScreenShield Neo v1.0.0</a>
         <a href="https://www.cuongthethoi.com" target="_blank" rel="noopener noreferrer">cuongthethoi.com</a>
         <a href="https://bio.cuongthethoi.com" target="_blank" rel="noopener noreferrer">bio.cuongthethoi.com</a>
       </nav>
@@ -705,11 +785,20 @@
         <div class="pro-step">
           <div class="pro-step-head">
             <span class="pro-step-num">2</span>
-            <strong>Bước 2 — Thanh toán &amp; Nhận mã TXN1-... mang tên HKD</strong>
+            <strong>Bước 2 — Thanh toán VietQR &amp; Nhận mã TXN1-... mang tên HKD</strong>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0;">
+            <img src="/vietqr-mb.svg" alt="Mã VietQR MB Bank 595868888 — NGUYEN MANH CUONG" width="156" height="156" style="border-radius:10px;background:#fff;padding:6px;border:1px solid rgba(166,118,56,.28);flex-shrink:0;">
+            <div style="flex:1;min-width:190px;font-size:13.5px;line-height:1.55;">
+              <div><strong>Ngân hàng:</strong> MB Bank (Quân Đội)</div>
+              <div><strong>Số tài khoản:</strong> <code>595868888</code></div>
+              <div><strong>Chủ tài khoản:</strong> NGUYEN MANH CUONG</div>
+              <div style="opacity:.85;font-size:12.5px;margin-top:4px;">Quét mã hoặc chuyển khoản đúng số tiền gói đã chọn, sau đó gửi ảnh biên lai + nội dung Bước 1 qua Messenger để nhận mã kích hoạt ngay.</div>
+            </div>
           </div>
           <div class="pro-step-actions pro-pay-actions">
-            <a class="btn btn-primary btn-sm" href="https://m.me/trangvicazo" target="_blank" rel="noopener noreferrer">💬 Gửi qua Messenger chính chủ (Nhận VietQR &amp; Mã ngay)</a>
-            <a class="btn btn-outline btn-sm" href="https://bio.cuongthethoi.com/?lang=vi#sec-contact" target="_blank" rel="noopener noreferrer">🏦 Xem mã VietQR trên Cổng chính thức</a>
+            <a class="btn btn-primary btn-sm" href="https://m.me/trangvicazo" target="_blank" rel="noopener noreferrer">💬 Gửi biên lai qua Messenger chính chủ (Nhận mã ngay)</a>
+            <a class="btn btn-outline btn-sm" href="https://bio.cuongthethoi.com/?lang=vi#sec-contact" target="_blank" rel="noopener noreferrer">🏦 Mở cổng Bio chính thức</a>
           </div>
           <p class="pro-trust-note">Mã chữ ký số ECDSA P-256 cấp riêng theo tên Hộ kinh doanh, dùng trọn đời không phí gia hạn, lưu lại mã để kích hoạt khi đổi máy.</p>
         </div>

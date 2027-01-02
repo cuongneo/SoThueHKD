@@ -1,5 +1,5 @@
 /* TaxNeo v1.0.0 — Service Worker Offline Cache-First */
-const CACHE_NAME = 'taxneo-pwa-v1.0.0-r4';
+const CACHE_NAME = 'taxneo-pwa-v1.0.0-r5';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -11,6 +11,7 @@ const CORE_ASSETS = [
   '/app.js',
   '/manifest.json',
   '/favicon.svg',
+  '/vietqr-mb.svg',
   '/icon-192.png',
   '/icon-512.png',
   '/og-banner.png',

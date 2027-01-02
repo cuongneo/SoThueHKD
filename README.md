@@ -24,11 +24,11 @@ Kho lưu trữ này chỉ chứa mã nguồn web tĩnh công khai (`HTML/CSS/JS/
 
 ## Hệ sinh thái phần mềm NeoC
 
-- ☁️ [KeepDriveNeo v3.3.9](https://keepdriveneo.cuongthethoi.com) — Quản lý & chuyển Google Drive / Đa Cloud cục bộ (Windows & macOS).
+- ☁️ [KeepDriveNeo v3.3.10](https://keepdriveneo.cuongthethoi.com) — Quản lý & chuyển Google Drive / Đa Cloud cục bộ (Windows & macOS).
 - 🧹 [SweepNeo v1.2.3](https://sweepneo.cuongthethoi.com) — Dọn rác máy tính an toàn vào Thùng rác (Windows & macOS).
-- ✅ [TickNeo v2.3.3](https://tickneo.cuongthethoi.com) — Nhắc việc AI (`TickAI`) & Quản lý việc hằng ngày (`TickDaily`).
+- ✅ [TickNeo v2.4.1](https://tickneo.cuongthethoi.com) — Nhắc việc AI (`TickAI`) & Quản lý việc hằng ngày (`TickDaily`).
 - 🖼️ [FrameNeo v2.1.0](https://frameneo.cuongthethoi.com) — Khung ảnh số Google Photos (Android 5.0+ & iPhone/iPad PWA).
-- 🛡️ [ScreenShield Neo v1.0.0](https://screenshield.cuongthethoi.com) — Tiện ích Chrome & Edge làm mờ dữ liệu nhạy cảm khi chia sẻ màn hình (100% Offline).
+- 🛡️ [ScreenShield Neo v1.0.0](https://screenshield.cuongthethoi.com) — Tiện ích Chrome Web Store & Edge Add-ons làm mờ dữ liệu nhạy cảm khi chia sẻ màn hình (100% Offline).
 - 🌐 [cuongthethoi.com](https://www.cuongthethoi.com) · 🔗 [bio.cuongthethoi.com](https://bio.cuongthethoi.com)
 
 ## Miễn trừ trách nhiệm
